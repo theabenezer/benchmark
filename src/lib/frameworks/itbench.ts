@@ -1,6 +1,7 @@
 import type { ChatMessage, TestCase } from '../../types'
 import type { BenchmarkFramework } from './types'
 import { scoreDeterministic } from '../scoring/deterministic'
+import { makeITBenchEnvironment } from '../agent/itbenchEnvironment'
 
 /**
  * ITBench SRE adapter (Mode B / snapshot).
@@ -141,6 +142,24 @@ Score the candidate 0-100, approximating ITBench's Normalized Topology Aware Met
 Be strict but award partial credit. Respond with STRICT JSON ONLY:
 {"score": <integer 0-100>, "pass": <true|false>, "rationale": "<one or two sentences>"}`
 
+const AGENT_SYSTEM_PROMPT = `You are a Site Reliability Engineer investigating a Kubernetes incident. You have access to observability tools to query the cluster state, metrics, logs, and topology.
+
+Your task is to:
+1. Use the provided tools to investigate the incident systematically
+2. Identify the root cause entity and any fault propagation
+3. Propose a concrete remediation
+
+IMPORTANT: You do NOT know the cluster topology up front. Use the tools to discover it. The answer will NOT appear verbatim in any single tool output — you must synthesize observations across multiple tools.
+
+When you have completed your investigation, respond with STRICT JSON ONLY (no prose, no code fences) in exactly this shape:
+{
+  "entities": [ { "id": "<namespace/Kind/name>", "root_cause": true } ],
+  "propagations": [ { "source": "<entity id>", "target": "<entity id>", "condition": "<why>", "effect": "<observed symptom>" } ],
+  "remediation": [ { "action": "<concrete kubectl command or step>" } ]
+}
+
+At least one entity must have root_cause:true. Use topology IDs in namespace/Kind/name format.`
+
 export const ITBENCH_SRE_FRAMEWORK: BenchmarkFramework = {
   id: 'itbench-sre',
   name: 'ITBench SRE (Mode B)',
@@ -183,4 +202,6 @@ Score per the instructions and return STRICT JSON only.`,
   scoreDeterministic(testCase, modelOutput) {
     return scoreDeterministic(testCase.reference ?? '', modelOutput, this.passThreshold)
   },
+  makeEnvironment: makeITBenchEnvironment,
+  defaultAgentSystemPrompt: AGENT_SYSTEM_PROMPT,
 }

@@ -2,6 +2,8 @@ import type { CaseResult, ModelConfig, TestCase } from '../types'
 import type { BenchmarkFramework } from './frameworks/types'
 import { chatComplete } from './providers'
 import { judgeCase } from './judge'
+import { runAgent } from './agent/agentRunner'
+import { computeITBenchAgentMetrics } from './agent/itbenchMetrics'
 
 export type ScoringMode = 'llm' | 'deterministic' | 'both'
 
@@ -47,16 +49,37 @@ async function runOne(
 ): Promise<CaseResult> {
   const r = baseResult(tc, m, 'succeeded')
   try {
-    const { text, latencyMs } = await chatComplete(m, [{ role: 'user', content: tc.prompt }], { signal })
-    r.output = text
-    r.latencyMs = latencyMs
+    // Branch on agent mode vs single-shot
+    const env = m.agent?.enabled ? framework.makeEnvironment?.(tc) : undefined
+    let output: string
+    if (env) {
+      const traj = await runAgent(
+        m,
+        env,
+        m.agent!.systemPrompt ?? framework.defaultAgentSystemPrompt ?? '',
+        tc.prompt,
+        m.agent!.maxSteps,
+        signal,
+      )
+      output = traj.finalText
+      r.trajectory = traj
+      r.agentMetrics = traj.metrics
+      r.mode = 'agent'
+      r.latencyMs = traj.metrics.totalLatencyMs
+    } else {
+      const { text, latencyMs } = await chatComplete(m, [{ role: 'user', content: tc.prompt }], { signal })
+      output = text
+      r.latencyMs = latencyMs
+      r.mode = 'single-shot'
+    }
+    r.output = output
 
     // Branch based on scoring mode
     if (scoringMode === 'deterministic') {
       // Deterministic scoring only
       if (framework.scoreDeterministic) {
         try {
-          const breakdown = framework.scoreDeterministic(tc, text)
+          const breakdown = framework.scoreDeterministic(tc, output)
           r.score = breakdown.total
           r.pass = breakdown.pass
           r.scorer = 'deterministic'
@@ -80,7 +103,7 @@ async function runOne(
           }
         } catch (e: any) {
           // Deterministic scoring not available for this test case, fall back to LLM
-          const verdict = await judgeCase(judge, framework, tc, text, signal)
+          const verdict = await judgeCase(judge, framework, tc, output, signal)
           r.score = verdict.score
           r.pass = verdict.pass
           r.rationale = verdict.rationale + ' (deterministic scorer not available for this format, used LLM judge)'
@@ -88,7 +111,7 @@ async function runOne(
         }
       } else {
         // Framework doesn't support deterministic scoring, fall back to LLM
-        const verdict = await judgeCase(judge, framework, tc, text, signal)
+        const verdict = await judgeCase(judge, framework, tc, output, signal)
         r.score = verdict.score
         r.pass = verdict.pass
         r.rationale = verdict.rationale + ' (deterministic scorer not available, used LLM judge)'
@@ -98,7 +121,7 @@ async function runOne(
       // Both deterministic and LLM judge
       if (framework.scoreDeterministic) {
         try {
-          const breakdown = framework.scoreDeterministic(tc, text)
+          const breakdown = framework.scoreDeterministic(tc, output)
           r.score = breakdown.total
           r.pass = breakdown.pass
           r.scorer = 'deterministic'
@@ -118,12 +141,12 @@ async function runOne(
           }
           
           // Also get LLM judge score
-          const verdict = await judgeCase(judge, framework, tc, text, signal)
+          const verdict = await judgeCase(judge, framework, tc, output, signal)
           r.judgeScore = verdict.score
           r.rationale += ` | LLM judge: ${verdict.score}/100 - ${verdict.rationale}`
         } catch (e: any) {
           // Deterministic scoring not available, just use LLM
-          const verdict = await judgeCase(judge, framework, tc, text, signal)
+          const verdict = await judgeCase(judge, framework, tc, output, signal)
           r.score = verdict.score
           r.pass = verdict.pass
           r.rationale = verdict.rationale
@@ -131,7 +154,7 @@ async function runOne(
         }
       } else {
         // Framework doesn't support deterministic, just use LLM
-        const verdict = await judgeCase(judge, framework, tc, text, signal)
+        const verdict = await judgeCase(judge, framework, tc, output, signal)
         r.score = verdict.score
         r.pass = verdict.pass
         r.rationale = verdict.rationale
@@ -139,11 +162,16 @@ async function runOne(
       }
     } else {
       // Default: LLM judge only
-      const verdict = await judgeCase(judge, framework, tc, text, signal)
+      const verdict = await judgeCase(judge, framework, tc, output, signal)
       r.score = verdict.score
       r.pass = verdict.pass
       r.rationale = verdict.rationale
       r.scorer = 'llm'
+    }
+
+    // Compute ITBench-specific agent metrics if applicable
+    if (r.trajectory && framework.id === 'itbench-sre') {
+      r.trajectory.itbenchAgent = computeITBenchAgentMetrics(r.trajectory, tc.reference)
     }
 
     r.status = 'succeeded'

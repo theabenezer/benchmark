@@ -5,6 +5,13 @@ export interface ChatMessage {
   content: string
 }
 
+export interface AgentConfig {
+  enabled: boolean        // the "Evaluate as agent" toggle on a model row
+  maxSteps: number        // NumberInput; min 1; default 8
+  toolset: string         // id of the offline toolset, e.g. 'itbench-offline'
+  systemPrompt?: string   // prefilled from the framework default; editable
+}
+
 /** A single model endpoint to call. Provider-agnostic: any OpenAI-compatible
  *  /chat/completions endpoint works (OpenAI, vLLM, OpenRouter, Groq, watsonx
  *  gateways, etc.). The judge is just another ModelConfig. */
@@ -17,6 +24,7 @@ export interface ModelConfig {
   model: string
   /** Bearer API key. Kept in memory only; never persisted or logged. */
   apiKey: string
+  agent?: AgentConfig
 }
 
 /** One benchmark item. Produced by a framework adapter from an uploaded snapshot. */
@@ -50,6 +58,9 @@ export interface CaseResult {
   scorer?: 'llm' | 'deterministic' // Which scoring method was used
   breakdown?: { localization: number; propagation: number; remediation: number } // Per-metric breakdown
   judgeScore?: number // Only set in 'both' mode to preserve LLM judge score separately
+  trajectory?: import('./lib/agent/trajectory').Trajectory         // present only in agent mode
+  agentMetrics?: import('./lib/agent/trajectory').AgentMetrics     // denormalized mirror of trajectory.metrics
+  mode?: 'single-shot' | 'agent'  // absent/'single-shot' is the default
 }
 
 export interface ModelSummary {
@@ -62,6 +73,11 @@ export interface ModelSummary {
   avgLocalization?: number // Average localization score (0-50)
   avgPropagation?: number // Average propagation score (0-30)
   avgRemediation?: number // Average remediation score (0-20)
+  avgStepsUsed?: number
+  avgToolCalls?: number
+  avgDistinctTools?: number
+  budgetExceededRate?: number
+  avgAgentLatencyMs?: number
 }
 
 /** A saved benchmark run, persisted to localStorage. Self-contained: results

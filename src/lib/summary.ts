@@ -56,6 +56,24 @@ export function summarizeResults(results: CaseResult[]): ModelSummary[] {
       ? withBreakdown.reduce((a, r) => a + (r.breakdown?.remediation ?? 0), 0) / withBreakdown.length
       : undefined
     
+    // Calculate agent metrics if present
+    const withAgent = rs.filter((r) => r.agentMetrics != null)
+    const avgStepsUsed = withAgent.length
+      ? withAgent.reduce((a, r) => a + (r.agentMetrics?.stepsUsed ?? 0), 0) / withAgent.length
+      : undefined
+    const avgToolCalls = withAgent.length
+      ? withAgent.reduce((a, r) => a + (r.agentMetrics?.toolCalls ?? 0), 0) / withAgent.length
+      : undefined
+    const avgDistinctTools = withAgent.length
+      ? withAgent.reduce((a, r) => a + (r.agentMetrics?.distinctToolsUsed ?? 0), 0) / withAgent.length
+      : undefined
+    const budgetExceededRate = withAgent.length
+      ? (withAgent.filter((r) => r.agentMetrics?.budgetExceeded).length / withAgent.length) * 100
+      : undefined
+    const avgAgentLatencyMs = withAgent.length
+      ? withAgent.reduce((a, r) => a + (r.agentMetrics?.totalLatencyMs ?? 0), 0) / withAgent.length
+      : undefined
+    
     out.push({
       modelId,
       modelLabel: label,
@@ -66,6 +84,11 @@ export function summarizeResults(results: CaseResult[]): ModelSummary[] {
       avgLocalization,
       avgPropagation,
       avgRemediation,
+      avgStepsUsed,
+      avgToolCalls,
+      avgDistinctTools,
+      budgetExceededRate,
+      avgAgentLatencyMs,
     })
   }
   return out.sort((a, b) => b.avgScore - a.avgScore)

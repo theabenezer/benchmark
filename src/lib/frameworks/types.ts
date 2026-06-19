@@ -1,5 +1,6 @@
 import type { ChatMessage, TestCase } from '../../types'
 import type { ScoreBreakdown } from '../scoring/deterministic'
+import type { AgentEnvironment } from '../agent/environment'
 
 /** A benchmark framework knows how to turn an uploaded snapshot into test cases
  *  and how to ask the judge to score a model's answer. */
@@ -15,6 +16,10 @@ export interface BenchmarkFramework {
   buildJudgeMessages(testCase: TestCase, modelOutput: string): ChatMessage[]
   /** Optional: compute a deterministic score without calling an LLM judge. */
   scoreDeterministic?(testCase: TestCase, modelOutput: string): ScoreBreakdown
+  /** Optional: build an offline agent environment for this case. Omit = no agent support. */
+  makeEnvironment?(testCase: TestCase): AgentEnvironment
+  /** Optional: default system prompt for the agent loop (final-answer-JSON contract). */
+  defaultAgentSystemPrompt?: string
 }
 
 /** Declarative description of a custom framework. Users can upload one of these
