@@ -34,6 +34,19 @@ Snapshot (.json)  ──parse──▶  TestCase[]
 
 ## Quick start
 
+### Option 1: GitHub Pages (Hosted)
+
+The easiest way to use ModelBench is via GitHub Pages:
+
+1. **Fork this repository** on GitHub
+2. **Enable GitHub Pages** in your fork's Settings → Pages → Source: GitHub Actions
+3. **Push to main** to trigger automatic deployment
+4. **Access your app** at `https://<your-username>.github.io/benchmark-lab/`
+
+See [`DEPLOYMENT.md`](DEPLOYMENT.md) for detailed setup instructions.
+
+### Option 2: Local Development
+
 **Prerequisites:** Node.js 18+ and npm.
 
 ```bash
@@ -53,11 +66,12 @@ npm run dev
 - Keys are entered in the UI and held **in memory only**. They are **never written to disk** and
   **never logged**. Other settings (names, base URLs, model ids) are remembered per-browser in
   `localStorage` **with the keys stripped out**.
-- In dev, model calls are routed through a tiny proxy in `vite.config.ts`
+- **In development** (`npm run dev`), model calls are routed through a tiny proxy in `vite.config.ts`
   (`POST /api/proxy?url=…`). This exists because browsers block direct cross-origin calls to LLM
   APIs (CORS). Your key is forwarded to the provider through the local Vite server and is not stored.
-- For a shared/hosted deployment, move the proxy + key handling to a real backend so keys never reach
-  the browser at all (see *Roadmap*).
+- **In production** (GitHub Pages), the app makes **direct API calls** from your browser to the LLM
+  provider. Modern APIs like OpenAI support CORS and work fine. Your API keys never touch GitHub's
+  servers — they go straight from your browser to the LLM provider.
 
 ---
 
@@ -159,9 +173,19 @@ adapter in `src/lib/frameworks/` implementing `BenchmarkFramework` and register 
 
 ---
 
+## Deployment
+
+ModelBench can be deployed to:
+
+- **GitHub Pages** (recommended for personal use) — see [`DEPLOYMENT.md`](DEPLOYMENT.md)
+- **Vercel / Netlify** — automatic deployments with edge functions
+- **Cloudflare Pages** — fast global CDN with Workers
+- **Any static host** — just run `npm run build` and upload the `dist/` folder
+
+The app works as a pure static site with direct API calls in production.
+
 ## Roadmap / known limits
 
 - OpenAI-compatible APIs only (Anthropic/Azure native shapes need a small adapter or a gateway).
-- Dev proxy is for local use; production needs a backend that holds keys server-side.
 - Judge is single-pass; a multi-judge panel or self-consistency vote would harden scores.
 - No persistence of run results yet (export to JSON/CSV is an easy add).
