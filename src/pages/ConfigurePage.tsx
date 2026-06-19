@@ -16,7 +16,12 @@ import {
   TableBody,
   TableCell,
   TableContainer,
+  Toggle,
+  NumberInput,
+  TextArea,
+  Tag,
 } from '@carbon/react'
+import { Application } from '@carbon/icons-react'
 import { useBench } from '../state/store'
 import { BUILT_IN_FRAMEWORKS, getBuiltInFramework, frameworkFromManifest } from '../lib/frameworks/registry'
 import type { ScoringMode } from '../lib/runner'
@@ -212,42 +217,110 @@ export default function ConfigurePage() {
         </p>
         <Stack gap={3}>
           {models.map((m) => (
-            <div className="model-row" key={m.id}>
-              <TextInput
-                id={`label-${m.id}`}
-                labelText="Display name"
-                value={m.label}
-                onChange={(e) => updateModel(m.id, { label: e.target.value })}
-              />
-              <TextInput
-                id={`base-${m.id}`}
-                labelText="Base URL"
-                placeholder="https://api.openai.com/v1"
-                value={m.baseUrl}
-                onChange={(e) => updateModel(m.id, { baseUrl: e.target.value })}
-              />
-              <TextInput
-                id={`model-${m.id}`}
-                labelText="Model id"
-                placeholder="gpt-4o-mini"
-                value={m.model}
-                onChange={(e) => updateModel(m.id, { model: e.target.value })}
-              />
-              <PasswordInput
-                id={`key-${m.id}`}
-                labelText="API key"
-                value={m.apiKey}
-                onChange={(e) => updateModel(m.id, { apiKey: e.target.value })}
-              />
-              <Button
-                kind="ghost"
-                size="md"
-                disabled={models.length <= 1}
-                onClick={() => removeModel(m.id)}
-              >
-                Remove
-              </Button>
-            </div>
+            <Tile key={m.id}>
+              <Stack gap={4}>
+                <div className="model-row">
+                  <TextInput
+                    id={`label-${m.id}`}
+                    labelText="Display name"
+                    value={m.label}
+                    onChange={(e) => updateModel(m.id, { label: e.target.value })}
+                  />
+                  <TextInput
+                    id={`base-${m.id}`}
+                    labelText="Base URL"
+                    placeholder="https://api.openai.com/v1"
+                    value={m.baseUrl}
+                    onChange={(e) => updateModel(m.id, { baseUrl: e.target.value })}
+                  />
+                  <TextInput
+                    id={`model-${m.id}`}
+                    labelText="Model id"
+                    placeholder="gpt-4o-mini"
+                    value={m.model}
+                    onChange={(e) => updateModel(m.id, { model: e.target.value })}
+                  />
+                  <PasswordInput
+                    id={`key-${m.id}`}
+                    labelText="API key"
+                    value={m.apiKey}
+                    onChange={(e) => updateModel(m.id, { apiKey: e.target.value })}
+                  />
+                  <Button
+                    kind="ghost"
+                    size="md"
+                    disabled={models.length <= 1}
+                    onClick={() => removeModel(m.id)}
+                  >
+                    Remove
+                  </Button>
+                </div>
+
+                {/* Agent controls */}
+                <div style={{ borderTop: '1px solid var(--cds-border-subtle)', paddingTop: '1rem' }}>
+                  <Toggle
+                    id={`agent-toggle-${m.id}`}
+                    labelText="Evaluate as agent"
+                    labelA="Single-shot"
+                    labelB="Agent"
+                    size="sm"
+                    toggled={!!m.agent?.enabled}
+                    onToggle={(checked) =>
+                      updateModel(m.id, {
+                        agent: checked
+                          ? {
+                              enabled: true,
+                              maxSteps: m.agent?.maxSteps ?? 8,
+                              toolset: 'itbench-offline',
+                              systemPrompt: m.agent?.systemPrompt ?? framework.defaultAgentSystemPrompt,
+                            }
+                          : {
+                              enabled: false,
+                              maxSteps: m.agent?.maxSteps ?? 8,
+                              toolset: m.agent?.toolset ?? 'itbench-offline',
+                              systemPrompt: m.agent?.systemPrompt,
+                            },
+                      })
+                    }
+                  />
+
+                  {m.agent?.enabled && (
+                    <Stack gap={3} style={{ marginTop: '1rem' }}>
+                      <NumberInput
+                        id={`agent-maxsteps-${m.id}`}
+                        label="Max steps"
+                        min={1}
+                        step={1}
+                        value={m.agent.maxSteps}
+                        invalid={m.agent.maxSteps < 1}
+                        invalidText="Max steps must be at least 1."
+                        helperText="Tool-calling rounds before the agent must answer."
+                        onChange={(_, { value }) =>
+                          updateModel(m.id, { agent: { ...m.agent!, maxSteps: Number(value) } })
+                        }
+                      />
+                      <TextArea
+                        id={`agent-prompt-${m.id}`}
+                        labelText="Agent system prompt"
+                        rows={4}
+                        value={m.agent.systemPrompt ?? ''}
+                        helperText="Instructions for the agent loop. Leave empty to use framework default."
+                        onChange={(e) =>
+                          updateModel(m.id, {
+                            agent: { ...m.agent!, systemPrompt: e.target.value },
+                          })
+                        }
+                      />
+                      <div>
+                        <Tag type="cool-gray" size="md" renderIcon={Application}>
+                          Offline: ITBench tools
+                        </Tag>
+                      </div>
+                    </Stack>
+                  )}
+                </div>
+              </Stack>
+            </Tile>
           ))}
           <div>
             <Button kind="tertiary" onClick={addModel}>
