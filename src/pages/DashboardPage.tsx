@@ -11,16 +11,19 @@ import {
   TableContainer,
   InlineNotification,
   Tag,
+  IconButton,
 } from '@carbon/react'
-import { Save, DocumentExport, Download } from '@carbon/icons-react'
+import { Save, DocumentExport, Download, View } from '@carbon/icons-react'
 import { useBench } from '../state/store'
 import { summarizeResults, overallPassRate } from '../lib/summary'
 import { resultsToJson, resultsToCsv, downloadFile, slug } from '../lib/exporters'
+import type { CaseResult } from '../types'
 import Leaderboard from '../components/Leaderboard'
 import ScoreChart from '../components/ScoreChart'
 import PassRateMeter from '../components/PassRateMeter'
 import StatusIndicator from '../components/StatusIndicator'
 import BreakdownChart from '../components/BreakdownChart'
+import TrajectoryModal from '../components/TrajectoryModal'
 
 function truncate(s: string, n: number) {
   return s.length > n ? `${s.slice(0, n)}…` : s
@@ -29,6 +32,7 @@ function truncate(s: string, n: number) {
 export default function DashboardPage() {
   const { results, runStatus, setPage, saveCurrentRun, loadSampleResults, framework } = useBench()
   const [saved, setSaved] = useState(false)
+  const [openResult, setOpenResult] = useState<CaseResult | null>(null)
 
   const allResults = useMemo(() => Object.values(results), [results])
   const summaries = useMemo(() => summarizeResults(allResults), [allResults])
@@ -183,6 +187,7 @@ export default function DashboardPage() {
               )}
               <TableHeader>Latency</TableHeader>
               <TableHeader>Rationale</TableHeader>
+              <TableHeader />
             </TableRow>
           </TableHead>
           <TableBody>
@@ -236,12 +241,30 @@ export default function DashboardPage() {
                   )}
                   <TableCell>{r.latencyMs != null ? `${r.latencyMs} ms` : '—'}</TableCell>
                   <TableCell>{r.error ? r.error : truncate(r.rationale ?? '', 120)}</TableCell>
+                  <TableCell>
+                    <IconButton
+                      kind="ghost"
+                      size="sm"
+                      align="left"
+                      label={
+                        r.trajectory?.steps.length
+                          ? 'View trajectory'
+                          : 'No trajectory (single-shot)'
+                      }
+                      disabled={!r.trajectory?.steps.length}
+                      onClick={() => setOpenResult(r)}
+                    >
+                      <View />
+                    </IconButton>
+                  </TableCell>
                 </TableRow>
               )
             })}
           </TableBody>
         </Table>
       </TableContainer>
+
+      <TrajectoryModal result={openResult} onClose={() => setOpenResult(null)} />
     </section>
   )
 }
