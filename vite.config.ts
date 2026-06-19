@@ -57,5 +57,5 @@ function llmProxy(): Plugin {
 export default defineConfig({
   plugins: [react(), llmProxy()],
   server: { port: 3000 },
-  base: process.env.NODE_ENV === 'production' ? '/benchmark-lab/' : '/',
+  base: process.env.NODE_ENV === 'production' ? '/benchmark/' : '/',
 })
