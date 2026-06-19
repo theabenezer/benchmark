@@ -138,7 +138,7 @@ Return STRICT JSON only.`,
 /** Built-in default: Mode B / snapshot. */
 export const SNAPSHOT_FRAMEWORK = makeFramework({
   id: 'snapshot',
-  name: 'Snapshot (Mode B)',
+  name: 'Your own questions',
   description:
     'Upload a results snapshot (JSON array of cases, each with a prompt and a reference answer). ' +
     'Each model under test answers every prompt; the judge scores the answer against the reference.',

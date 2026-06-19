@@ -88,3 +88,49 @@ body {
   background: var(--cds-layer);
   padding: 1rem;
 }
+
+// Revamp helpers
+.how-it-works {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  color: var(--cds-text-secondary);
+}
+.how-it-works li {
+  margin-block: 0.15rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tile-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.tile-opt__title {
+  font-weight: 500;
+}
+.tile-opt__desc {
+  color: var(--cds-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.agent-block {
+  border-top: 1px solid var(--cds-border-subtle);
+  padding-top: 1rem;
+}
+
+.mb-tile {
+  margin-bottom: 0.5rem;
+}
