@@ -28,7 +28,7 @@ interface K8sObject {
 }
 
 /** Topology id in ITBench's namespace/Kind/name form. */
-function topologyId(obj?: K8sObject): string | undefined {
+export function topologyId(obj?: K8sObject): string | undefined {
   if (!obj || !obj.kind) return undefined
   const parts = [obj.metadata?.namespace, obj.kind, obj.metadata?.name].filter(Boolean)
   return parts.length ? parts.join('/') : undefined
@@ -46,7 +46,7 @@ function asScenarioArray(raw: unknown): any[] {
   return []
 }
 
-function collectInjectedObjects(s: any): K8sObject[] {
+export function collectInjectedObjects(s: any): K8sObject[] {
   const out: K8sObject[] = []
   for (const d of s.disruptions ?? []) {
     for (const inj of d.injections ?? []) {
