@@ -9,6 +9,28 @@ export interface ChatResult {
   raw: unknown
 }
 
+export interface ToolDef {
+  type: 'function'
+  function: { name: string; description: string; parameters: Record<string, unknown> } // JSON Schema
+}
+
+export interface RawAssistantMessage {
+  role: 'assistant'
+  content: string | null
+  tool_calls?: Array<{
+    id: string
+    type: 'function'
+    function: { name: string; arguments: string } // arguments is a JSON STRING
+  }>
+}
+
+/** Wire-level message union (superset of ChatMessage). Defined HERE, not in types.ts —
+ *  do not widen ChatMessage. */
+export type RawMessage =
+  | ChatMessage                                              // {role:'system'|'user'|'assistant', content:string}
+  | RawAssistantMessage                                      // assistant turn that may carry tool_calls
+  | { role: 'tool'; tool_call_id: string; content: string }  // observation
+
 function truncate(s: string, n: number): string {
   return s.length > n ? `${s.slice(0, n)}…` : s
 }
@@ -91,4 +113,90 @@ export async function chatComplete(
   }
 
   return { text, latencyMs, raw: data }
+}
+
+/**
+ * Low-level OpenAI-compatible chat call that returns the full assistant message
+ * (including tool_calls). Used by the agent loop.
+ */
+export async function chatRaw(
+  cfg: ModelConfig,
+  messages: RawMessage[],
+  opts?: { tools?: ToolDef[]; toolChoice?: 'auto' | 'none' | 'required'; temperature?: number; maxTokens?: number; signal?: AbortSignal },
+): Promise<{ message: RawAssistantMessage; latencyMs: number; raw: unknown }> {
+  const label = cfg.label || cfg.model || 'model'
+  const base = (cfg.baseUrl || '').trim().replace(/\/+$/, '')
+  if (!/^https?:\/\//.test(base)) {
+    throw new Error(`${label}: Base URL must start with http(s):// — got "${cfg.baseUrl}". Fill it in (e.g. https://api.openai.com/v1) or remove the row.`)
+  }
+  const target = `${base}/chat/completions`
+
+  const proxyUrl = `${PROXY}?url=${encodeURIComponent(target)}`
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` }
+  const baseBody: Record<string, unknown> = {
+    model: cfg.model.trim(),
+    messages,
+    temperature: opts?.temperature ?? 0,
+    ...(opts?.maxTokens ? { max_tokens: opts.maxTokens } : {}),
+    ...(opts?.tools && opts.tools.length > 0 ? { tools: opts.tools, tool_choice: opts.toolChoice ?? 'auto' } : {}),
+  }
+
+  async function post(body: Record<string, unknown>) {
+    const r = await fetch(proxyUrl, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+      signal: opts?.signal,
+    })
+    return { r, text: await r.text() }
+  }
+
+  const start = performance.now()
+  let { r: res, text: bodyText } = await post(baseBody)
+
+  // Retry logic for temperature rejection (reasoning models)
+  if (
+    !res.ok &&
+    res.status === 400 &&
+    'temperature' in baseBody &&
+    /temperature/i.test(bodyText) &&
+    /(unsupported|does not support|only the default|default \(1\))/i.test(bodyText)
+  ) {
+    const retryBody = { ...baseBody }
+    delete retryBody.temperature
+    ;({ r: res, text: bodyText } = await post(retryBody))
+  }
+
+  // No-tool-support degrade: retry without tools if endpoint rejects them
+  if (
+    !res.ok &&
+    res.status === 400 &&
+    ('tools' in baseBody || 'tool_choice' in baseBody) &&
+    (/tools|functions/i.test(bodyText))
+  ) {
+    const retryBody = { ...baseBody }
+    delete retryBody.tools
+    delete retryBody.tool_choice
+    ;({ r: res, text: bodyText } = await post(retryBody))
+  }
+
+  const latencyMs = Math.round(performance.now() - start)
+  if (!res.ok) {
+    throw new Error(`${label}: HTTP ${res.status} — ${truncate(bodyText, 300)}`)
+  }
+
+  let data: any
+  try {
+    data = JSON.parse(bodyText)
+  } catch {
+    throw new Error(`${label}: non-JSON response — ${truncate(bodyText, 200)}`)
+  }
+
+  const message: RawAssistantMessage = data?.choices?.[0]?.message
+  if (!message || message.role !== 'assistant') {
+    throw new Error(`${label}: could not read assistant message from response`)
+  }
+
+  // Unlike chatComplete, we don't throw on null content — tool-call turns legitimately have content: null
+  return { message, latencyMs, raw: data }
 }
