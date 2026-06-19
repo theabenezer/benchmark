@@ -1,7 +1,14 @@
 import type { ChatMessage, ModelConfig } from '../types'
 
-/** Dev proxy added by vite.config.ts to sidestep browser CORS. */
+/** Dev proxy added by vite.config.ts to sidestep browser CORS.
+ * In production (GitHub Pages), this won't exist, so we make direct calls. */
 const PROXY = '/api/proxy'
+
+/** Check if we're in production mode (no dev proxy available) */
+function isProduction(): boolean {
+  // Vite sets import.meta.env.MODE to 'production' in builds
+  return (import.meta as any).env?.MODE === 'production'
+}
 
 export interface ChatResult {
   text: string
@@ -53,7 +60,8 @@ export async function chatComplete(
   }
   const target = `${base}/chat/completions`
 
-  const proxyUrl = `${PROXY}?url=${encodeURIComponent(target)}`
+  // In production, call the API directly (no proxy). In dev, use the proxy.
+  const url = isProduction() ? target : `${PROXY}?url=${encodeURIComponent(target)}`
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` }
   const baseBody: Record<string, unknown> = {
     model: cfg.model.trim(),
@@ -63,7 +71,7 @@ export async function chatComplete(
   }
 
   async function post(body: Record<string, unknown>) {
-    const r = await fetch(proxyUrl, {
+    const r = await fetch(url, {
       method: 'POST',
       headers,
       body: JSON.stringify(body),
@@ -131,7 +139,8 @@ export async function chatRaw(
   }
   const target = `${base}/chat/completions`
 
-  const proxyUrl = `${PROXY}?url=${encodeURIComponent(target)}`
+  // In production, call the API directly (no proxy). In dev, use the proxy.
+  const url = isProduction() ? target : `${PROXY}?url=${encodeURIComponent(target)}`
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` }
   const baseBody: Record<string, unknown> = {
     model: cfg.model.trim(),
@@ -142,7 +151,7 @@ export async function chatRaw(
   }
 
   async function post(body: Record<string, unknown>) {
-    const r = await fetch(proxyUrl, {
+    const r = await fetch(url, {
       method: 'POST',
       headers,
       body: JSON.stringify(body),
