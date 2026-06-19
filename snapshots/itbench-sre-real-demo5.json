@@ -1,0 +1,917 @@
+[
+  {
+    "alerts": [],
+    "category": "sre",
+    "complexity": "medium",
+    "description": "This scenario simulates the OpenTelemetry Demo's services being flooded with requests.\n\nIncident context: Injected fault: OpenTelemetry Demo Feature Flag. This fault activates an implemented fault in the OpenTelemetry Demo. Expected effect: The effects of the faults are listed [here](https://opentelemetry.io/docs/demo/feature-flags/#implemented-feature-flags).",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "flag": {
+                "name": "loadGeneratorFloodHomepage",
+                "state": "on"
+              },
+              "kubernetesObject": {
+                "apiVersion": "v1",
+                "kind": "ConfigMap",
+                "metadata": {
+                  "name": "flagd-config",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "opentelemetry-demo-feature-flag"
+          }
+        ],
+        "waitFor": {
+          "postInjection": [
+            {
+              "args": {
+                "kubernetesObject": {
+                  "apiVersion": "apps/v1",
+                  "kind": "Deployment",
+                  "metadata": {
+                    "name": "flagd",
+                    "namespace": "otel-demo"
+                  }
+                }
+              },
+              "id": "restart-kubernetes-workload"
+            },
+            {
+              "args": {
+                "kubernetesObject": {
+                  "apiVersion": "apps/v1",
+                  "kind": "Deployment",
+                  "metadata": {
+                    "name": "load-generator",
+                    "namespace": "otel-demo"
+                  }
+                }
+              },
+              "id": "restart-kubernetes-workload"
+            }
+          ]
+        }
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 1,
+    "index": 1,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo edit configmap flagd-config",
+              "text": "Disable the feature flag (loadGeneratorFloodHomepage) by manually editing the contents of the ConfigMap"
+            },
+            {
+              "command": "kubectl -n otel-demo rollout restart deployment",
+              "text": "Restart all of the Deployment workloads."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Performance"
+    ],
+    "_groundTruthSource": "real_fault_graph_v1",
+    "groundTruth": {
+      "entities": [
+        {
+          "id": "otel-demo/Pod/load-generator-pod-1",
+          "root_cause": true
+        },
+        {
+          "id": "otel-demo/Service/load-generator-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-proxy-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/frontend-proxy-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/accounting-service-1",
+          "root_cause": false
+        }
+      ],
+      "propagations": [
+        {
+          "source": "otel-demo/Pod/load-generator-pod-1",
+          "target": "otel-demo/Service/load-generator-service-1",
+          "condition": "load-generator pod is configured with a higher number of users",
+          "effect": "load-generator creates a high number of requests as a result"
+        },
+        {
+          "source": "otel-demo/Service/load-generator-service-1",
+          "target": "otel-demo/Service/frontend-proxy-service-1",
+          "condition": "frontend-proxy service overloaded - request volume exceeds configured capacity",
+          "effect": "frontend-proxy service error rate is above threshold"
+        },
+        {
+          "source": "otel-demo/Service/load-generator-service-1",
+          "target": "otel-demo/Service/frontend-proxy-service-1",
+          "condition": "frontend-proxy service overloaded - request volume exceeds configured capacity",
+          "effect": "frontend-proxy service latency is above threshold"
+        },
+        {
+          "source": "otel-demo/Service/frontend-proxy-service-1",
+          "target": "otel-demo/Service/accounting-service-1",
+          "condition": "frontend-proxy service error rate above threshold prevents request forwarding",
+          "effect": "Accounting service receives no requests and stops performing database operations"
+        }
+      ]
+    }
+  },
+  {
+    "alerts": [
+      "KubePodNotReady"
+    ],
+    "category": "sre",
+    "complexity": "low",
+    "description": "This scenario simulates OpenTelemetry Demo's `payment` service being unable to schedule a new pod.\n\nIncident context: Injected fault: Cordoned Kubernetes Worker Node. This fault places a workload on a node and prevents it from scaling by blocking all new scheduling attempts. Expected effect: The faulted pod(s) will enter the `Pending` state due to an `FailedScheduling` warning. Thus, the new pod will not start running.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "kubernetesObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "metadata": {
+                  "name": "payment",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "cordoned-kubernetes-worker-node"
+          }
+        ]
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 39,
+    "index": 39,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo rollout undo deployment/payment",
+              "text": "Revert the last change done to the manifest."
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo edit deployment payment",
+              "text": "Manually edit the manifest and replace the node selector with the correct value."
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "command": "kubectl get nodes --selector='node-role.kubernetes.io/node='",
+              "text": "Retrieve all worker node nodes"
+            },
+            {
+              "text": "Uncordon all worker nodes which are cordoned."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Performance"
+    ],
+    "_groundTruthSource": "real_fault_graph_v1",
+    "groundTruth": {
+      "entities": [
+        {
+          "id": "otel-demo/PodDisruptionBudget/payment-pdb-1",
+          "root_cause": true
+        },
+        {
+          "id": "otel-demo/Service/payment-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/payment-pod-1",
+          "root_cause": false
+        }
+      ],
+      "propagations": [
+        {
+          "source": "otel-demo/PodDisruptionBudget/payment-pdb-1",
+          "target": "otel-demo/Pod/payment-pod-1",
+          "condition": "PDB prevents pod eviction during node drain operation",
+          "effect": "Pod remains stuck on node undergoing maintenance/stress"
+        },
+        {
+          "source": "otel-demo/Pod/payment-pod-1",
+          "target": "otel-demo/Pod/payment-pod-1",
+          "condition": "Pod stuck on stressed/draining node",
+          "effect": "Pod may become NotReady as node health degrades"
+        },
+        {
+          "source": "otel-demo/Pod/payment-pod-1",
+          "target": "otel-demo/Service/payment-service-1",
+          "condition": "Pod experiencing degraded performance on stressed node",
+          "effect": "Payment service latency increases and error rate rises"
+        }
+      ]
+    }
+  },
+  {
+    "alerts": [
+      "HighRequestErrorRate"
+    ],
+    "category": "sre",
+    "complexity": "low",
+    "description": "This scenario simulates OpenTelementry Demo's `product-catalog` service being unable to accept traffic due to a missing service.\n\nIncident context: Injected fault: Deleted Kubernetes Service. This fault deletes the services attached to a Kubernetes workload, preventing other workloads from being able to communicate with it. Expected effect: Existing workloads will be unable to communicate with faulted workload.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "kubernetesObject": {
+                "apiVersion": "v1",
+                "kind": "Service",
+                "metadata": {
+                  "name": "product-catalog",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "deleted-kubernetes-service"
+          }
+        ]
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 114,
+    "index": 114,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "text": "Create the manifest with the expected values."
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "text": "Apply the manifest file with the expected values to the application namespace."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Networking"
+    ],
+    "_groundTruthSource": "real_fault_graph_v1",
+    "groundTruth": {
+      "entities": [
+        {
+          "id": "otel-demo/Service/product-catalog-service-1",
+          "root_cause": true
+        },
+        {
+          "id": "otel-demo/Pod/product-catalog-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/checkout-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/checkout-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/frontend-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-proxy-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/frontend-proxy-pod-1",
+          "root_cause": false
+        }
+      ],
+      "propagations": [
+        {
+          "source": "otel-demo/Service/product-catalog-service-1",
+          "target": "otel-demo/Service/checkout-service-1",
+          "condition": "product-catalog service deleted",
+          "effect": "checkout cannot resolve product-catalog service DNS"
+        },
+        {
+          "source": "otel-demo/Service/product-catalog-service-1",
+          "target": "otel-demo/Service/checkout-service-1",
+          "condition": "checkout cannot connect to product-catalog service",
+          "effect": "checkout service error rate is above threshold"
+        },
+        {
+          "source": "otel-demo/Service/product-catalog-service-1",
+          "target": "otel-demo/Service/frontend-service-1",
+          "condition": "product-catalog service deleted",
+          "effect": "frontend cannot resolve product-catalog service DNS"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/frontend-service-1",
+          "condition": "checkout service experiencing errors",
+          "effect": "frontend service error rate increases when calling checkout"
+        },
+        {
+          "source": "otel-demo/Service/product-catalog-service-1",
+          "target": "otel-demo/Service/frontend-service-1",
+          "condition": "frontend cannot connect to product-catalog service",
+          "effect": "frontend service error rate is above threshold"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/frontend-proxy-service-1",
+          "condition": "frontend service experiencing errors",
+          "effect": "frontend-proxy service error rate is above threshold"
+        }
+      ]
+    }
+  },
+  {
+    "alerts": [
+      "KubePodCrashLooping"
+    ],
+    "category": "sre",
+    "complexity": "medium",
+    "description": "This scenario simulates OpenTelemetry Demo's `postgresql` service not having enough resources.\n\nIncident context: Injected fault: Insufficient Kubernetes Workload Container Resources. This fault injects a insufficient resource configuration into a designated Kubernetes workload's container. Expected effect: The faulted pod(s) will enter the `CrashLoopBackOff` state and container will enter the `Terminated` state. The workload will become unable to function for long periods.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "container": {
+                "name": "postgresql"
+              },
+              "kubernetesObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "metadata": {
+                  "name": "postgresql",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "insufficient-kubernetes-workload-container-resources"
+          }
+        ]
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 46,
+    "index": 46,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo rollout undo deployment/postgresql",
+              "text": "Revert the last change done to the manifest."
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo edit deployment postgresql",
+              "text": "Manually edit the manifest and replace the invalid container's resource configuration with the correct value(s)."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Performance"
+    ],
+    "_groundTruthSource": "real_fault_graph_v1",
+    "groundTruth": {
+      "entities": [
+        {
+          "id": "otel-demo/Service/postgresql-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/postgresql-pod-1",
+          "root_cause": true
+        },
+        {
+          "id": "otel-demo/Service/product-catalog-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/checkout-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-proxy-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/recommendation-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/product-reviews-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/payment-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/shipping-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/email-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/currency-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/accounting-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/fraud-detection-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/quote-service-1",
+          "root_cause": false
+        }
+      ],
+      "propagations": [
+        {
+          "source": "otel-demo/Pod/postgresql-pod-1",
+          "target": "otel-demo/Service/product-catalog-service-1",
+          "condition": "PostgreSQL database unavailable due to pod crashes",
+          "effect": "Product catalog cannot query database, experiences errors"
+        },
+        {
+          "source": "otel-demo/Pod/postgresql-pod-1",
+          "target": "otel-demo/Service/checkout-service-1",
+          "condition": "PostgreSQL database unavailable due to pod crashes",
+          "effect": "Checkout cannot access database, experiences errors"
+        },
+        {
+          "source": "otel-demo/Pod/postgresql-pod-1",
+          "target": "otel-demo/Service/recommendation-service-1",
+          "condition": "PostgreSQL database unavailable due to pod crashes",
+          "effect": "Recommendation cannot query database, experiences errors"
+        },
+        {
+          "source": "otel-demo/Pod/postgresql-pod-1",
+          "target": "otel-demo/Service/product-reviews-service-1",
+          "condition": "PostgreSQL database unavailable due to pod crashes",
+          "effect": "Product reviews cannot access database, experiences errors"
+        },
+        {
+          "source": "otel-demo/Service/product-catalog-service-1",
+          "target": "otel-demo/Service/product-catalog-service-1",
+          "condition": "Product catalog failing due to database unavailability",
+          "effect": "Product catalog unable to serve any requests"
+        },
+        {
+          "source": "otel-demo/Service/product-catalog-service-1",
+          "target": "otel-demo/Service/frontend-service-1",
+          "condition": "Backend services (product catalog, recommendation, etc.) failing",
+          "effect": "Frontend experiences errors when calling backend services"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/frontend-proxy-service-1",
+          "condition": "Frontend experiencing errors from backend failures",
+          "effect": "Frontend-proxy experiences cascading errors"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/payment-service-1",
+          "condition": "Checkout failing due to database unavailability",
+          "effect": "Payment service receives no checkout requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/shipping-service-1",
+          "condition": "Checkout failing due to database unavailability",
+          "effect": "Shipping service receives no checkout requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/currency-service-1",
+          "condition": "Checkout failing due to database unavailability",
+          "effect": "Currency service receives no conversion requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/email-service-1",
+          "condition": "Checkout failing due to database unavailability",
+          "effect": "Email service receives no order confirmation requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/accounting-service-1",
+          "condition": "No orders created due to checkout failure",
+          "effect": "Accounting service receives no order events"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/fraud-detection-service-1",
+          "condition": "No orders created due to checkout failure",
+          "effect": "Fraud detection receives no order events"
+        },
+        {
+          "source": "otel-demo/Service/shipping-service-1",
+          "target": "otel-demo/Service/quote-service-1",
+          "condition": "Shipping service receives no requests",
+          "effect": "Quote service receives no shipping quote requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/accounting-service-1",
+          "condition": "Accounting service receives no order events",
+          "effect": "Accounting performs no database operations"
+        }
+      ]
+    }
+  },
+  {
+    "alerts": [
+      "HighRequestErrorRate",
+      "NoRequestsReceived"
+    ],
+    "category": "sre",
+    "complexity": "low",
+    "description": "This scenario simulates all ingress traffic being blocked on OpenTelemetry Demo's `frontend` service.\n\nIncident context: Injected fault: Ingress Port Blocking Network Policy. This fault injects a network policy which blocks traffic on all ingress ports of a given workload. Expected effect: Other workloads will be unable to communicate with the faulted pod(s) on the correct port. This usually results in increased latency and errors in applications.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "kubernetesObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "metadata": {
+                  "name": "frontend",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "ingress-port-blocking-network-policy"
+          }
+        ]
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 31,
+    "index": 31,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo get networkpolicy",
+              "text": "Retrieve and review the configuration of the network policy(s) in the affected namespace."
+            },
+            {
+              "command": "kubectl -n otel-demo edit networkpolicy frontend-ingress",
+              "text": "Manually edit the manifest(s) and allow access to workload's ports of the network policy(s)."
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo get networkpolicy",
+              "text": "Retrieve and review the configuration of the network policy(s) in the affected namespace."
+            },
+            {
+              "command": "kubectl -n otel-demo edit networkpolicy frontend-ingress",
+              "text": "Delete the offending network policy(s) if it is no longer required."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Networking"
+    ],
+    "_groundTruthSource": "real_fault_graph_v1",
+    "groundTruth": {
+      "entities": [
+        {
+          "id": "otel-demo/NetworkPolicy/frontend-block-all-ports",
+          "root_cause": true
+        },
+        {
+          "id": "otel-demo/Pod/frontend-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/frontend-proxy-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/frontend-proxy-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/ad-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/ad-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/checkout-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/checkout-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/currency-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/currency-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/product-catalog-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/product-catalog-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/recommendation-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/recommendation-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/product-reviews-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/product-reviews-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/shipping-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/shipping-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/payment-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/payment-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/email-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/email-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/fraud-detection-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/fraud-detection-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/accounting-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/accounting-service-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Pod/quote-pod-1",
+          "root_cause": false
+        },
+        {
+          "id": "otel-demo/Service/quote-service-1",
+          "root_cause": false
+        }
+      ],
+      "propagations": [
+        {
+          "source": "otel-demo/NetworkPolicy/frontend-block-all-ports",
+          "target": "otel-demo/Pod/frontend-pod-1",
+          "condition": "Misconfigured network policy",
+          "effect": "NetworkPolicy blocks all ingress traffic to frontend pods"
+        },
+        {
+          "source": "otel-demo/Pod/frontend-pod-1",
+          "target": "otel-demo/Service/frontend-service-1",
+          "condition": "NetworkPolicy blocks all ingress traffic to frontend pods",
+          "effect": "Frontend service cannot receive traffic, making it completely unavailable"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/frontend-proxy-service-1",
+          "condition": "Frontend proxy cannot connect to frontend service due to network policy",
+          "effect": "All user requests through proxy fail with connection errors"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/frontend-proxy-service-1",
+          "condition": "Frontend proxy experiencing connection failures to frontend",
+          "effect": "Frontend proxy experiences high latency from repeated connection attempts and timeouts"
+        },
+        {
+          "source": "otel-demo/Pod/frontend-pod-1",
+          "target": "otel-demo/Service/frontend-service-1",
+          "condition": "NetworkPolicy blocking ingress causes failed connection attempts",
+          "effect": "Frontend service logs errors from rejected connections"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/ad-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Ad service receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/checkout-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Checkout service receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/currency-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Currency service receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/product-catalog-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Product catalog receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/recommendation-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Recommendation service receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/product-reviews-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Product reviews receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/frontend-service-1",
+          "target": "otel-demo/Service/shipping-service-1",
+          "condition": "Frontend service completely unavailable",
+          "effect": "Shipping service receives no requests from frontend"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/payment-service-1",
+          "condition": "Checkout flow never initiated due to frontend unavailability",
+          "effect": "Payment service receives no requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/email-service-1",
+          "condition": "Checkout flow never initiated due to frontend unavailability",
+          "effect": "Email service receives no requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/fraud-detection-service-1",
+          "condition": "Checkout flow never initiated due to frontend unavailability",
+          "effect": "Fraud detection receives no requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/accounting-service-1",
+          "condition": "Checkout flow never initiated due to frontend unavailability",
+          "effect": "Accounting service receives no order processing requests"
+        },
+        {
+          "source": "otel-demo/Service/shipping-service-1",
+          "target": "otel-demo/Service/quote-service-1",
+          "condition": "Shipping service receives no requests from frontend",
+          "effect": "Quote service receives no requests"
+        },
+        {
+          "source": "otel-demo/Service/checkout-service-1",
+          "target": "otel-demo/Service/accounting-service-1",
+          "condition": "Checkout flow never initiated due to frontend unavailability",
+          "effect": "Accounting service performs no database operations as no orders are created"
+        }
+      ]
+    }
+  }
+]

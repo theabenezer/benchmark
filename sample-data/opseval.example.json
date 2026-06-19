@@ -1,0 +1,242 @@
+[
+  {
+    "id": "Wired Network-5",
+    "prompt": "Which of the following protocols support VLSM, summarization, and discontiguous networking? (Choose three.)\n\nA. RIPv1\nB. IGRP\nC. EIGRP\nD. OSPF\nE. BGP\nF. RIPv2\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D, F. C. EIGRP D. OSPF F. RIPv2\n\nExplanation: RIPv1 and IGRP are true distance-vector routing protocols and can't do much, really—except build and maintain routing tables and use a lot of bandwidth! RIPv2, EIGRP, and OSPF build and maintain routing tables, but they also provide classless routing, which allows for VLSM, summarization, and discontiguous networking",
+    "rubric": "Must select exactly the option letter(s) C, D, F (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-6",
+    "prompt": "Host A is a PC, connected to switch SW1 and assigned to VLAN 1. Which of the following are typically assigned an IP address in the same subnet as host A? (Choose two answers.)\n\nA. The local router’s WAN interface\nB. The local router’s LAN interface\nC. All other hosts attached to the same switch\nD. Other hosts attached to the same switch and also in VLAN 1\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. The local router’s LAN interface D. Other hosts attached to the same switch and also in VLAN 1\n\nExplanation: The general rule to determine whether two devices’ interfaces should be in the same subnet is whether the two interfaces are separated from each other by a router. To provide a way for hosts in one VLAN to send data to hosts outside that VLAN, a local router must connect its LAN interface to the same VLAN as the hosts and have an address in the same subnet as the hosts. All the hosts in that same VLAN on the same switch would not be separated from each other by a router, so these hosts would also be in the same subnet. However, another PC, connected to the same switch but in a different VLAN, will require its packets to flow through a router to reach Host A, so Host A’s IP address would need to be in a different subnet compared to this new host",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-7",
+    "prompt": "Router R1 has a router-on-a-stick (ROAS) configuration with two subinterfaces of interface G0/1: G0/1.1 and G0/1.2. Physical interface G0/1 is currently in a down/down state. The network engineer then configures a **shutdown** command when in interface configuration mode for G0/1.1 and a **no shutdown** command when in interface configuration mode for G0/1.2. Which answers are correct about the interface state for the subinterfaces? (Choose two answers.)\n\nA. G0/1.1 will be in a down/down state.\nB. G0/1.2 will be in a down/down state.\nC. G0/1.1 will be in an administratively down state.\nD. G0/1.2 will be in an up/up state.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. G0/1.2 will be in a down/down state. C. G0/1.1 will be in an administratively down state.\n\nExplanation: Subinterface G0/1.1 must be in an administratively down state due to the **shutdown** command being issued on that subinterface. For subinterface G0/1.2, its status cannot be administratively down because of the **no shutdown** command. G0/1.2’s state will then track to the state of the underlying physical interface. With a physical interface state of down/down, subinterface G0/1.2 will be in a down/down state in this case",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-8",
+    "prompt": "Which SIP provisional responses indicate that in-band audio, such as ringback, will be streamed to CUBE through an audio channel? (Choose two.)\n\nA. 183 Session in Progress without SDP\nB. 183 Session in Progress with SDP\nC. 180 Ringing without SDP\nD. 180 Ringing with SDP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. 183 Session in Progress with SDP D. 180 Ringing with SDP\n\nExplanation: The inclusion of SDP in a 18X message generally indicates that ringback will be in-band, as per the SDP attributes",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-9",
+    "prompt": "Network latency can be broken down into which of the following types? (Choose all that apply.)\n\nA. Propagation delay (fixed)\nB. Time delay (variable)\nC. Serialization delay (fixed)\nD. Processing delay (fixed)\nE. Packet delay (fixed)\nF. Delay variation (variable)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C, D, F. A. Propagation delay (fixed) C. Serialization delay (fixed) D. Processing delay (fixed) F. Delay variation (variable)\n\nExplanation: Network latency can be broken down into propagation delay, serialization delay, processing delay, and delay variation",
+    "rubric": "Must select exactly the option letter(s) A, C, D, F (choose 4). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-10",
+    "prompt": "Which of the following are considered hybrid routing protocols? (Choose two.)\n\nA. OSPF\nB. BGP\nC. RIPv2\nD. IS-IS\nE. EIGRP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, E. B. BGP E. EIGRP\n\nExplanation: RIP and RIPv2 are distance-vector routing protocols. OSPF and IS-IS are link state. EIGRP uses qualities from both distance vector and link state to create a hybrid routing protocol. BGP can be used as an EGP and IGP, so the objectives consider BGP a hybrid routing protocol",
+    "rubric": "Must select exactly the option letter(s) B, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-11",
+    "prompt": "In designing a network for a client, Ed has decided to use both internal and external DNS servers. Which of the following resources should Ed register with the external DNS server? (Choose all that apply.)\n\nA. Company database servers\nB. Internet web servers\nC. Incoming email servers\nD. Domain controllers\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. Internet web servers C. Incoming email servers\n\nExplanation: The external DNS server should contain records only for the resources that must be accessible from the Internet, such as web servers and public email servers. For security reasons, servers containing sensitive data, such as database servers and domain controllers, should be registered on the internal DNS server",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-12",
+    "prompt": "Which of the following are the recommended congestion management mechanisms for modern rich-media networks? (Choose two.)\n\nA. Class-based weighted fair queuing (CBWFQ)\nB. Priority queuing (PQ)\nC. Weighted RED (WRED)\nD. Low-latency queuing (LLQ)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. Class-based weighted fair queuing (CBWFQ) D. Low-latency queuing (LLQ)\n\nExplanation: CBWFQ and LLQ provide real-time, delay-sensitive traffic bandwidth and delay guarantees while not starving other types of traffic",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-13",
+    "prompt": "Barney is a host with IP address 10.1.1.1 in subnet 10.1.1.0/24. Which of the following are things that a standard IP ACL could be configured to do? (Choose two answers.)\n\nA. Match the exact source IP address.\nB. Match IP addresses 10.1.1.1 through 10.1.1.4 with one access-list command without matching other IP addresses.\nC. Match all IP addresses in Barney’s subnet with one access-list command without matching other IP addresses.\nD. Match only the packet’s destination IP address.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C. A. Match the exact source IP address. C. Match all IP addresses in Barney’s subnet with one access-list command without matching other IP addresses.\n\nExplanation: Standard ACLs check the source IP address. The address range 10.1.1.1–10.1.1.4 can be matched by an ACL, but it requires multiple **access-list** commands. Matching all hosts in Barney’s subnet can be accomplished with the **access-list 1 permit 10.1.1.0 0.0.0.255** command",
+    "rubric": "Must select exactly the option letter(s) A, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-14",
+    "prompt": "What are the two main factors that affect DSL (Digital Subscriber Line) transmission rates?\n\nA. Signal termination\nB. Distance to the nearest central office\nC. Line conditions\nD. Line reflection\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. Distance to the nearest central office C. Line conditions\n\nExplanation: There are two factors that affect DSL transmission rates. The first is the distance to the nearest central office, and the second is the condition and quality of the line. For DSL to achieve higher data rates, the site must be close to the central office and use good-quality lines for signal transmission. The other options are not factors relating to DSL transmission",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-15",
+    "prompt": "Which wireless networking (Wi-Fi) standards can use both the 2.4 GHz and 5 GHz frequencies? (Choose two.)\n\nA. 802.11g\nB. 802.11n\nC. 802.11ac (Wi-Fi 5)\nD. 802.11ax (Wi-Fi 6)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. 802.11n D. 802.11ax (Wi-Fi 6)\n\nExplanation: Only the 802.11n and 802.11ax standards can use both the 2.4 GHz and 5 GHz frequencies, which makes them backward compatible with all the other standards. 802.11a and 802.11ac standards use only the 5 GHz frequency. 802.11b, and 802.11g use only the 2.4 GHz frequency",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-16",
+    "prompt": "Which of the following are examples of out-of-band device management? (Choose all that apply.)\n\nA. Logging on remotely from a network workstation\nB. Plugging a laptop into a console port\nC. Establishing a point-to-point modem connection\nD. Connecting dedicated ports on each device to a separate switch\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C, D. B. Plugging a laptop into a console port C. Establishing a point-to-point modem connection D. Connecting dedicated ports on each device to a separate switch\n\nExplanation: Any method of connecting to a router, switch, or other managed device that does not use the production network is considered to be out-of-band management. This includes connecting a computer or terminal directly to the device, using a point-to-point modem connection, or consolidating dedicated ports on all of the devices by connecting them to an isolated switch. Logging on remotely using a workstation on the production network would be considered in-band management",
+    "rubric": "Must select exactly the option letter(s) B, C, D (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-17",
+    "prompt": "Which network prefixes match the prefix match pattern 10.168.0.0/13 ge 24? (Choose two.)\n\nA. 10.168.0.0/13\nB. 10.168.0.0/24\nC. 10.173.1.0/28\nD. 10.104.0.0/24\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. 10.168.0.0/24 C. 10.173.1.0/28\n\nExplanation: Please see Figure 12-6 for an explanation",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-18",
+    "prompt": "Which of the following connector types are associated with fiber-optic cables? (Choose all that apply.)\n\nA. RJ11\nB. ST\nC. F\nD. LC\nE. MT-RJ\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D, E. B. ST D. LC E. MT-RJ\n\nExplanation: Fiber-optic cable connectors all function on the same basic principles, but there are a variety of form factors from which to choose, including Straight Tip (ST), Local Connector (LC), and Mechanical Transfer–Registered Jack (MT-RJ). RJ-11 is a twisted pair cable connector, and F connectors are for coaxial cable",
+    "rubric": "Must select exactly the option letter(s) B, D, E (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-19",
+    "prompt": "Which of the following explains why splitting a large, switched Ethernet LAN into two LANs by adding a router can help to alleviate traffic congestion and improve performance? (Choose all that apply.)\n\nA. Adding a router reduces the amount of broadcast traffic on each of the two LANs.\nB. Adding a router reduces the amount of unicast traffic on each of the two LANs.\nC. Adding a router diverts traffic to an alternate path through the network.\nD. Adding a router prevents computers on one LAN from communicating with computers on another LAN.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. Adding a router reduces the amount of broadcast traffic on each of the two LANs. B. Adding a router reduces the amount of unicast traffic on each of the two LANs.\n\nExplanation: Adding a router splits the Ethernet LAN into two LANs, creating two separate broadcast domains. Each computer, therefore, has a smaller number of broadcast messages to process. Because the network is split by the router, the amount of unicast traffic on each subnet is reduced",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-20",
+    "prompt": "Cisco NX-OS streaming telemetry allows you to push data off the device to a server endpoint as or using ____________. (Choose two answers.)\n\nA. JavaScript Object Notation (JSON)\nB. Google Protocol Buffers (GPB)\nC. XML\nD. TCL\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. JavaScript Object Notation (JSON) B. Google Protocol Buffers (GPB)\n\nExplanation: Cisco NX-OS streaming telemetry allows you to push data off the device to a defined endpoint as JavaScript Object Notation (JSON) or using Google Protocol Buffers (GPB) at a much higher frequency and more efficiently",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-21",
+    "prompt": "After a client has been profiled, what policy features may be used? (Choose all that apply.)\n\nA. VLAN ID assignment\nB. Time of day restrictions\nC. QoS profile\nD. ACLs\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B, C, D. A. VLAN ID assignment B. Time of day restrictions C. QoS profile D. ACLs\n\nExplanation: The controller can enforce policy based on all of these",
+    "rubric": "Must select exactly the option letter(s) A, B, C, D (choose 4). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-22",
+    "prompt": "Which of the following statements are CORRECT regarding the SPAN destination (SD) port? (Choose two answers.)\n\nA. It allows data traffic only in the egress (Tx) direction.\nB. Multiple sessions can’t share the same destination ports.\nC. If the SD port is shut down, all shared sessions stop generating SPAN traffic.\nD. The SD port always has a port VSAN 1 configured automatically.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C. A. It allows data traffic only in the egress (Tx) direction. C. If the SD port is shut down, all shared sessions stop generating SPAN traffic.\n\nExplanation: Each SPAN session represents an association of one destination with a set of sources along with various other parameters that you specify to monitor the network traffic. One destination can be used by one or more SPAN sessions. The SD port does not have a port VSAN",
+    "rubric": "Must select exactly the option letter(s) A, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-23",
+    "prompt": "You are working on your company's screened subnet (also known as a perimeter network), which has five Linux web servers, a Cisco router, a CSU/DSU providing a leased line connection, and a Windows-based firewall on it. While trying to troubleshoot a network communications failure, you type the following command on one of the systems: `traceroute` `[adatum.com](http://adatum.com)`. Which of the following systems might you be working on? (Choose all that apply.)\n\nA. The Cisco router\nB. One of the Linux web servers\nC. The CSU/DSU console\nD. The Windows-based firewall\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. The Cisco router B. One of the Linux web servers\n\nExplanation: Both Linux and the Cisco IOS operating systems include the traceroute utility. Windows has its own version of the utility, but it is called `tracert` . The CSU/DSU cannot run a `traceroute` command",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-24",
+    "prompt": "Which of the following wireless networking standards are capable of using only the 5 GHz frequency? (Choose all that apply.)\n\nA. IEEE 802.11a\nB. IEEE 802.11b\nC. IEEE 802.11g\nD. IEEE 802.11n\nE. IEEE 802.11ac\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, E. A. IEEE 802.11a E. IEEE 802.11ac\n\nExplanation: The IEEE 802.11a and IEEE 802.11ac standards can use the 5 GHz band only. IEEE 802.11b and IEEE 802.11g can use the 2.4 GHz band only. IEEE 802.11n can use either the 2.4 or 5 GHz band",
+    "rubric": "Must select exactly the option letter(s) A, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-25",
+    "prompt": "A multilayer switch typically functions at which layers of the OSI reference model? (Choose two.)\n\nA. Data link\nB. Network\nC. Transport\nD. Application\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. Data link B. Network\n\nExplanation: All switches operate at the data link layer of the OSI model, but multilayer switches usually also function as routers, which are network layer devices. They are not usually transport or application layer devices",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-26",
+    "prompt": "Routers using link states and Dijkstra's algorithm to calculate the lowest cost route to a specific destination can conceivably be running which of the following interior gateway routing protocols? (Choose all that apply.)\n\nA. OSPF\nB. RIP\nC. EIGRP\nD. IS-IS\nE. BGP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. OSPF D. IS-IS\n\nExplanation: Link states and Dijkstra's algorithm are used by link state routing protocols, such as Open Shortest Path First (OSPF) and Intermediate System – Intermediate System (IS – IS). Routing Information Protocol (RIP) and Enhanced Interior Gateway Routing Protocol (EIGRP) are distance vector protocols, which do not use link states. Border Gateway Protocol (BGP) is a distance vector protocol and an exterior (not interior) gateway protocol",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-27",
+    "prompt": "Which of the following are required on the client’s wireless adapter before a CCX link test can be performed on a controller? (Select all that apply.)\n\nA. CCXv1\nB. CCXv2\nC. CCXv4\nD. CCXv5\nE. Support for any CCX version\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D. C. CCXv4 D. CCXv5\n\nExplanation: The client must support CCXv4 or CCXv5 before it can accept the CCX link test frames and return information about its own radio to the controller",
+    "rubric": "Must select exactly the option letter(s) C, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-28",
+    "prompt": "What four components are required for a computer to establish a remote Transmission Control Protocol/Internet Protocol (TCP/IP) connection?\n\nA. Common protocols\nB. Remote Access Service (RAS)\nC. A physical layer connection\nD. TCP/IP configuration\nE. Point-to-Point Tunneling Protocol (PPTP)\nF. Host and remote software\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C, D, F. A. Common protocols C. A physical layer connection D. TCP/IP configuration F. Host and remote software\n\nExplanation: A computer requires four components to establish a remote connection. First, a physical-layer Wide Area Network (WAN) connection is needed. Second, the two systems must share common protocols from the data link layer and above. Third, if TCP/IP is being used to establish a remote session, then TCP/IP parameters must be configured on the systems. Fourth, host and remote software are needed. The remote client must have software that enables it to establish a remote session, and the server must have software that enables it to receive and grant remote sessions. Microsoft RAS supports both client and server remote access software; however, this is not a required component since other types of software can be used. PPTP is a tunneling protocol and is not a required component for establishing a remote session",
+    "rubric": "Must select exactly the option letter(s) A, C, D, F (choose 4). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "5G基础-2",
+    "prompt": "Which operator did the Ministry of Industry and Information Technology assign the 2.6GHz frequency band to in 5G?\n\nA. China Mobile\nB. China Unicom\nC. China Telecom\nD. China Tietong\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A. A. China Mobile",
+    "rubric": "Must select exactly the option letter(s) A (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "5G基础-4",
+    "prompt": "In R15 version, which of the following is a 5G control plane protocol?\n\nA. GTPU\nB. NGAP\nC. SDAP\nD. APP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B. B. NGAP",
+    "rubric": "Must select exactly the option letter(s) B (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "5G基础-5",
+    "prompt": "When the magnetic field intensity direction of a radio wave is perpendicular to the ground, this wave is called:\n\nA. horizontal polarization wave\nB. vertical polarization wave\nC. elliptical polarization wave\nD. circular polarization wave.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A. A. horizontal polarization wave",
+    "rubric": "Must select exactly the option letter(s) A (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "5G基础-6",
+    "prompt": "When radio waves encounter a large number of particles whose size is much smaller than the wavelength, a phenomenon occurs.\n\nA. Diffraction\nB. Scattering\nC. Reflection\nD. Direct transmission\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B. B. Scattering",
+    "rubric": "Must select exactly the option letter(s) B (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "5G基础-7",
+    "prompt": "When the intermodulation distortion index of the indoor distribution components near the signal source does not meet the standard, what type of interference may occur?\n\nA. Blocking interference\nB. Spurious interference\nC. Intermodulation interference\nD. Arcing interference\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C. C. Intermodulation interference",
+    "rubric": "Must select exactly the option letter(s) C (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "5G基础-8",
+    "prompt": "The 5th generation mobile communication system is a standardized system.\n\nA. Circuit\nB. Digital\nC. Analog\nD. Logic\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B. B. Digital",
+    "rubric": "Must select exactly the option letter(s) B (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "zjyd运维能力-知识召回05",
+    "prompt": "When handling system failures, what should the maintenance personnel check first?\n\nA. User Manual\nB. System Log\nC. Network Configuration\nD. Hardware Status\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B. B. System Log",
+    "rubric": "Must select exactly the option letter(s) B (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "zjyd运维能力-知识召回06",
+    "prompt": "Which of the following is the primary consideration in 'capacity planning' in operations work?\n\nA. Number of users\nB. System architecture\nC. Network security\nD. Hardware equipment\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A. A. Number of users",
+    "rubric": "Must select exactly the option letter(s) A (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "zjyd运维能力-知识召回07",
+    "prompt": "Which of the following is a key factor in 'high availability' in operational work?\n\nA. Data Backup\nB. System Speed\nC. User Interface\nD. Network Bandwidth\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A. A. Data Backup",
+    "rubric": "Must select exactly the option letter(s) A (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "zjyd运维能力-知识召回08",
+    "prompt": "In the context of operations and maintenance work, which of the following is not a common method of 'performance optimization'?\n\nA. Adjust system parameters\nB. Increase hardware resources\nC. Reduce the number of users\nD. Optimize code logic\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C. C. Reduce the number of users",
+    "rubric": "Must select exactly the option letter(s) C (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "zjyd运维能力-知识召回09",
+    "prompt": "In operations and maintenance work, which of the following measures is the most effective in improving system security?\n\nA. Increase the number of system users\nB. Regularly update security patches\nC. Ignore security warnings\nD. Randomly configure firewalls\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B. B. Regularly update security patches",
+    "rubric": "Must select exactly the option letter(s) B (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "zjyd运维能力-知识召回10",
+    "prompt": "In operation and maintenance work, which of the following is the primary objective of 'capacity planning'?\n\nA. Improve system performance\nB. Ensure system security\nC. Meet future demands\nD. Reduce maintenance costs\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C. C. Meet future demands",
+    "rubric": "Must select exactly the option letter(s) C (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "huaweicloud-3",
+    "prompt": "5G SA access requires new additions\n\nA. SGW, PGW separate deployment\nB. I-SMF, I-UPF\nC. Special slice\nD. Special configuration\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B. B. I-SMF, I-UPF",
+    "rubric": "Must select exactly the option letter(s) B (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "huaweicloud-4",
+    "prompt": "Which of the following statements about Fullmesh deployment is incorrect?\n\nA. Fullmesh deployment requires configuration as U-plane allocation F-TEIDU\nB. In 20.0 Fullmesh deployment, the main push U-plane allocates UEIP addresses\nC. In Fullmesh deployment scenarios, the SMF and UPF support faultless backup relationships\nD. Fullmesh deployment supports up to 32 SMFs and 256 interconnected UPFs\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C. C. In Fullmesh deployment scenarios, the SMF and UPF support faultless backup relationships",
+    "rubric": "Must select exactly the option letter(s) C (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "huaweicloud-5",
+    "prompt": "During the PDU session establishment process, which parameter does the SMF query to find the AMF?\n\nA. amfRegionId\nB. amfSetId\nC. nfInstanceId\nD. nfservice\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C. C. nfInstanceId",
+    "rubric": "Must select exactly the option letter(s) C (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "huaweicloud-6",
+    "prompt": "In the initial registration scenario of 5G, which of the following information elements is not included in the InitialContextSetupRequest message sent by AMF to gNB?\n\nA. GUAMI\nB. AllowedNSSAI\nC. SecurityKey\nD. ConfiguredNSSAI\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: D. D. ConfiguredNSSAI",
+    "rubric": "Must select exactly the option letter(s) D (single answer). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "promql-p95-latency",
+    "prompt": "Write a PromQL query for the 95th percentile HTTP request latency over the last 5 minutes for job=\"api\", using a histogram named http_request_duration_seconds.",
+    "reference": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=\"api\"}[5m])) by (le))",
+    "rubric": "Must use histogram_quantile(0.95, ...), rate() over [5m] on the _bucket series, and aggregate by (le)."
+  },
+  {
+    "id": "503-triage",
+    "prompt": "A microservice suddenly returns a high rate of HTTP 503s. In two sentences, say what that usually indicates and name two first checks.",
+    "reference": "503 usually means the service is overloaded or has no healthy upstream/instances available (often after a deploy or a dependency outage). First checks: recent deploys/rollouts and pod/instance health & capacity (CPU/memory, replica count, readiness probes), plus the health of immediate downstream dependencies.",
+    "rubric": "Correct meaning of 503 (overload/unavailable) and at least two sensible first checks."
+  },
+  {
+    "id": "slo-error-budget",
+    "prompt": "How many minutes of downtime per 30-day month does a 99.95% availability SLO allow? Show the calculation.",
+    "reference": "30 days = 43200 minutes. Allowed downtime = (1 - 0.9995) * 43200 = 0.0005 * 43200 = 21.6 minutes.",
+    "rubric": "Final answer ~21.6 minutes with a correct calculation from 43200 minutes."
+  },
+  {
+    "id": "signals-definition",
+    "prompt": "Define metrics, logs, and traces in one sentence each, in the context of observability.",
+    "reference": "Metrics are numeric time-series measurements aggregated over time (e.g. request rate, latency). Logs are timestamped, often-structured records of discrete events. Traces follow a single request across services as a tree of timed spans to show end-to-end flow and latency.",
+    "rubric": "Each of the three defined correctly and distinctly."
+  },
+  {
+    "id": "p99-flat-cpu",
+    "prompt": "p99 latency is climbing while CPU usage stays flat. List two likely causes.",
+    "reference": "Likely causes include: lock contention / queueing or thread-pool saturation; downstream dependency or database slowness; GC pauses; network/I/O waits; or connection-pool exhaustion — anything where the service waits rather than burns CPU.",
+    "rubric": "Two plausible causes consistent with 'waiting, not CPU-bound' (e.g. dependency latency, queueing/locks, GC, I/O)."
+  },
+  {
+    "id": "burn-rate-alert",
+    "prompt": "Briefly explain why a multi-window, multi-burn-rate alert is better than a single static error-rate threshold for an SLO.",
+    "reference": "A single static threshold either fires too late (slow burns that still exhaust the budget) or too noisily (brief spikes). Multi-window multi-burn-rate alerts combine a fast-burn window (catch sudden, severe budget consumption quickly) with a slow-burn window (catch sustained low-level errors), and require both a short and long window to agree, which cuts false positives while still catching real budget exhaustion.",
+    "rubric": "Mentions catching both fast and slow burns and reducing false positives via combined windows."
+  },
+  {
+    "id": "trace-id-extract",
+    "prompt": "From this log line, return only the trace_id value: 2026-06-19T10:22:01Z level=error service=checkout trace_id=4bf92f3577b34da6a3ce929d0e0e4736 msg=\"payment failed\"",
+    "reference": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "rubric": "Returns exactly the trace_id value with no extra text."
+  },
+  {
+    "id": "runbook-kafka-lag",
+    "prompt": "Write a single concise first runbook step for an alert named KafkaConsumerLagHigh.",
+    "reference": "Check current consumer-group lag per partition (e.g. kafka-consumer-groups --describe) to confirm the lag is real and find which partitions/consumers are behind; then verify the consumers are healthy and not crash-looping before scaling or rebalancing.",
+    "rubric": "A concrete, actionable first step (inspect lag per partition / verify consumer health), not generic advice."
+  }
+]

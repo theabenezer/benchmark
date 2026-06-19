@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "category": "sre",
+    "complexity": "medium",
+    "description": "The OpenTelemetry Demo's services are being flooded with requests after a feature flag was enabled, driving up latency.",
+    "alerts": ["HighRequestLatency"],
+    "environment": { "applications": [{ "id": "opentelemetry-demo" }] },
+    "platforms": ["Kubernetes"],
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "id": "opentelemetry-demo-feature-flag",
+            "args": {
+              "flag": { "name": "loadGeneratorFloodHomepage", "state": "on" },
+              "kubernetesObject": {
+                "apiVersion": "v1",
+                "kind": "ConfigMap",
+                "metadata": { "name": "flagd-config", "namespace": "otel-demo" }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            { "command": "kubectl -n otel-demo edit configmap flagd-config", "text": "Disable the feature flag (loadGeneratorFloodHomepage)." },
+            { "command": "kubectl -n otel-demo rollout restart deployment", "text": "Restart the Deployment workloads." }
+          ]
+        }
+      ]
+    ],
+    "tags": ["Deployment", "Performance"]
+  },
+  {
+    "id": 2,
+    "category": "sre",
+    "complexity": "medium",
+    "description": "A worker node was cordoned, preventing a workload from scheduling; pods are stuck in Pending.",
+    "alerts": ["KubePodNotReady"],
+    "environment": { "applications": [{ "id": "book-info" }] },
+    "platforms": ["Kubernetes"],
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "id": "cordoned-kubernetes-worker-node",
+            "args": {
+              "kubernetesObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "metadata": { "name": "reviews-v3", "namespace": "bookinfo" }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            { "command": "kubectl uncordon <node>", "text": "Uncordon the affected worker node so the pod can be scheduled." }
+          ]
+        }
+      ]
+    ],
+    "tags": ["Deployment", "Scheduling"]
+  },
+  {
+    "id": 3,
+    "category": "sre",
+    "complexity": "high",
+    "description": "The product-catalog Service was deleted, so the frontend can no longer reach it and is returning errors.",
+    "alerts": ["TargetDown", "HighErrorRate"],
+    "environment": { "applications": [{ "id": "opentelemetry-demo" }] },
+    "platforms": ["Kubernetes"],
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "id": "deleted-kubernetes-service",
+            "args": {
+              "kubernetesObject": {
+                "apiVersion": "v1",
+                "kind": "Service",
+                "metadata": { "name": "product-catalog", "namespace": "otel-demo" }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "groundTruth": {
+      "entities": [
+        { "id": "otel-demo/Service/product-catalog", "root_cause": true },
+        { "id": "otel-demo/Deployment/frontend", "root_cause": false }
+      ],
+      "propagations": [
+        {
+          "source": "otel-demo/Service/product-catalog",
+          "target": "otel-demo/Deployment/frontend",
+          "condition": "frontend cannot resolve the deleted product-catalog Service",
+          "effect": "frontend returns 5xx errors and the target is reported down"
+        }
+      ]
+    },
+    "solutions": [
+      [
+        {
+          "steps": [
+            { "command": "kubectl -n otel-demo apply -f product-catalog-service.yaml", "text": "Recreate the deleted Service." }
+          ]
+        }
+      ]
+    ],
+    "tags": ["Service", "Networking"]
+  }
+]

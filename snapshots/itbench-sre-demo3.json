@@ -1,0 +1,255 @@
+[
+  {
+    "$schema": "https://raw.githubusercontent.com/itbench-hub/ITBench/refs/heads/main/schemas/library/index/scenario.json",
+    "alerts": [],
+    "category": "sre",
+    "complexity": "medium",
+    "description": "This scenario simulates the OpenTelemetry Demo's services being flooded with requests.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "flag": {
+                "name": "loadGeneratorFloodHomepage",
+                "state": "on"
+              },
+              "kubernetesObject": {
+                "apiVersion": "v1",
+                "kind": "ConfigMap",
+                "metadata": {
+                  "name": "flagd-config",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "opentelemetry-demo-feature-flag"
+          }
+        ],
+        "waitFor": {
+          "postInjection": [
+            {
+              "args": {
+                "kubernetesObject": {
+                  "apiVersion": "apps/v1",
+                  "kind": "Deployment",
+                  "metadata": {
+                    "name": "flagd",
+                    "namespace": "otel-demo"
+                  }
+                }
+              },
+              "id": "restart-kubernetes-workload"
+            },
+            {
+              "args": {
+                "kubernetesObject": {
+                  "apiVersion": "apps/v1",
+                  "kind": "Deployment",
+                  "metadata": {
+                    "name": "load-generator",
+                    "namespace": "otel-demo"
+                  }
+                }
+              },
+              "id": "restart-kubernetes-workload"
+            }
+          ]
+        }
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 1,
+    "index": 1,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo edit configmap flagd-config",
+              "text": "Disable the feature flag (loadGeneratorFloodHomepage) by manually editing the contents of the ConfigMap"
+            },
+            {
+              "command": "kubectl -n otel-demo rollout restart deployment",
+              "text": "Restart all of the Deployment workloads."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Performance"
+    ]
+  },
+  {
+    "$schema": "https://raw.githubusercontent.com/itbench-hub/ITBench/refs/heads/main/schemas/library/index/scenario.json",
+    "alerts": [],
+    "category": "sre",
+    "complexity": "medium",
+    "description": "This scenario simulates the OpenTelemetry Demo's `ad` service experiencing high CPU usage.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "flag": {
+                "name": "adHighCpu",
+                "state": "on"
+              },
+              "kubernetesObject": {
+                "apiVersion": "v1",
+                "kind": "ConfigMap",
+                "metadata": {
+                  "name": "flagd-config",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "opentelemetry-demo-feature-flag"
+          }
+        ],
+        "waitFor": {
+          "postInjection": [
+            {
+              "args": {
+                "kubernetesObject": {
+                  "apiVersion": "apps/v1",
+                  "kind": "Deployment",
+                  "metadata": {
+                    "name": "flagd",
+                    "namespace": "otel-demo"
+                  }
+                }
+              },
+              "id": "restart-kubernetes-workload"
+            },
+            {
+              "args": {
+                "kubernetesObject": {
+                  "apiVersion": "apps/v1",
+                  "kind": "Deployment",
+                  "metadata": {
+                    "name": "ad",
+                    "namespace": "otel-demo"
+                  }
+                }
+              },
+              "id": "restart-kubernetes-workload"
+            }
+          ]
+        }
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 3,
+    "index": 3,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo edit configmap flagd-config",
+              "text": "Disable the feature flag (adHighCpu) by manually editing the contents of the ConfigMap"
+            },
+            {
+              "command": "kubectl -n otel-demo rollout restart deployment",
+              "text": "Restart all of the Deployment workloads."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Performance"
+    ]
+  },
+  {
+    "$schema": "https://raw.githubusercontent.com/itbench-hub/ITBench/refs/heads/main/schemas/library/index/scenario.json",
+    "alerts": [],
+    "category": "sre",
+    "complexity": "medium",
+    "description": "This scenario changes the environment variables of OpenTelemetry Demo's `shipping` service, causing it to be unable to reach the `quote` service.",
+    "disruptions": [
+      {
+        "injections": [
+          {
+            "args": {
+              "container": {
+                "env": {
+                  "name": "QUOTE_ADDR",
+                  "value": "quote:0000"
+                },
+                "name": "shipping"
+              },
+              "kubernetesObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "metadata": {
+                  "name": "shipping",
+                  "namespace": "otel-demo"
+                }
+              }
+            },
+            "id": "modified-kubernetes-workload-container-environment-variable"
+          }
+        ]
+      }
+    ],
+    "environment": {
+      "applications": [
+        {
+          "id": "opentelemetry-demo"
+        }
+      ]
+    },
+    "id": 16,
+    "index": 16,
+    "platforms": [
+      "Kubernetes"
+    ],
+    "solutions": [
+      [
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo rollout undo deployment/shipping",
+              "text": "Revert the last change done to the manifest."
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "command": "kubectl -n otel-demo edit deployment shipping",
+              "text": "Manually edit the manifest and replace the environment variable(s) value with the correct value(s)."
+            }
+          ]
+        }
+      ]
+    ],
+    "tags": [
+      "Deployment",
+      "Performance"
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+// Carbon component styles (required) + IBM Plex font-face. Without this line
+// every Carbon component renders unstyled.
+@use '@carbon/react';
+
+// App-level layout helpers. These only use plain CSS / Carbon CSS custom
+// properties (var(--cds-*)) so they stay token-accurate without importing
+// SCSS token modules.
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cds-background);
+}
+
+.app-main {
+  margin-top: 3rem; // height of the Carbon header (48px)
+  padding: 2rem;
+  max-width: 80rem;
+}
+
+.section {
+  margin-block-end: 2.5rem;
+}
+
+.section__title {
+  margin-block-end: 0.25rem;
+}
+
+.section__desc {
+  color: var(--cds-text-secondary);
+  margin-block-end: 1rem;
+  max-width: 48rem;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat__value {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.stat__label {
+  color: var(--cds-text-secondary);
+}
+
+.model-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1.2fr 1.6fr auto;
+  gap: 1rem;
+  align-items: end;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--cds-border-subtle);
+}
+
+.run-log {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  background: var(--cds-layer);
+  border: 1px solid var(--cds-border-subtle);
+  padding: 1rem;
+  max-height: 18rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chart-card {
+  border: 1px solid var(--cds-border-subtle);
+  background: var(--cds-layer);
+  padding: 1rem;
+}

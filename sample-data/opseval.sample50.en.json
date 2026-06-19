@@ -1,0 +1,302 @@
+[
+  {
+    "id": "Wired Network-5",
+    "prompt": "Which of the following protocols support VLSM, summarization, and discontiguous networking? (Choose three.)\n\nA. RIPv1\nB. IGRP\nC. EIGRP\nD. OSPF\nE. BGP\nF. RIPv2\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D, F. C. EIGRP D. OSPF F. RIPv2\n\nExplanation: RIPv1 and IGRP are true distance-vector routing protocols and can't do much, really—except build and maintain routing tables and use a lot of bandwidth! RIPv2, EIGRP, and OSPF build and maintain routing tables, but they also provide classless routing, which allows for VLSM, summarization, and discontiguous networking",
+    "rubric": "Must select exactly the option letter(s) C, D, F (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-6",
+    "prompt": "Host A is a PC, connected to switch SW1 and assigned to VLAN 1. Which of the following are typically assigned an IP address in the same subnet as host A? (Choose two answers.)\n\nA. The local router’s WAN interface\nB. The local router’s LAN interface\nC. All other hosts attached to the same switch\nD. Other hosts attached to the same switch and also in VLAN 1\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. The local router’s LAN interface D. Other hosts attached to the same switch and also in VLAN 1\n\nExplanation: The general rule to determine whether two devices’ interfaces should be in the same subnet is whether the two interfaces are separated from each other by a router. To provide a way for hosts in one VLAN to send data to hosts outside that VLAN, a local router must connect its LAN interface to the same VLAN as the hosts and have an address in the same subnet as the hosts. All the hosts in that same VLAN on the same switch would not be separated from each other by a router, so these hosts would also be in the same subnet. However, another PC, connected to the same switch but in a different VLAN, will require its packets to flow through a router to reach Host A, so Host A’s IP address would need to be in a different subnet compared to this new host",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-7",
+    "prompt": "Router R1 has a router-on-a-stick (ROAS) configuration with two subinterfaces of interface G0/1: G0/1.1 and G0/1.2. Physical interface G0/1 is currently in a down/down state. The network engineer then configures a **shutdown** command when in interface configuration mode for G0/1.1 and a **no shutdown** command when in interface configuration mode for G0/1.2. Which answers are correct about the interface state for the subinterfaces? (Choose two answers.)\n\nA. G0/1.1 will be in a down/down state.\nB. G0/1.2 will be in a down/down state.\nC. G0/1.1 will be in an administratively down state.\nD. G0/1.2 will be in an up/up state.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. G0/1.2 will be in a down/down state. C. G0/1.1 will be in an administratively down state.\n\nExplanation: Subinterface G0/1.1 must be in an administratively down state due to the **shutdown** command being issued on that subinterface. For subinterface G0/1.2, its status cannot be administratively down because of the **no shutdown** command. G0/1.2’s state will then track to the state of the underlying physical interface. With a physical interface state of down/down, subinterface G0/1.2 will be in a down/down state in this case",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-8",
+    "prompt": "Which SIP provisional responses indicate that in-band audio, such as ringback, will be streamed to CUBE through an audio channel? (Choose two.)\n\nA. 183 Session in Progress without SDP\nB. 183 Session in Progress with SDP\nC. 180 Ringing without SDP\nD. 180 Ringing with SDP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. 183 Session in Progress with SDP D. 180 Ringing with SDP\n\nExplanation: The inclusion of SDP in a 18X message generally indicates that ringback will be in-band, as per the SDP attributes",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-9",
+    "prompt": "Network latency can be broken down into which of the following types? (Choose all that apply.)\n\nA. Propagation delay (fixed)\nB. Time delay (variable)\nC. Serialization delay (fixed)\nD. Processing delay (fixed)\nE. Packet delay (fixed)\nF. Delay variation (variable)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C, D, F. A. Propagation delay (fixed) C. Serialization delay (fixed) D. Processing delay (fixed) F. Delay variation (variable)\n\nExplanation: Network latency can be broken down into propagation delay, serialization delay, processing delay, and delay variation",
+    "rubric": "Must select exactly the option letter(s) A, C, D, F (choose 4). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-10",
+    "prompt": "Which of the following are considered hybrid routing protocols? (Choose two.)\n\nA. OSPF\nB. BGP\nC. RIPv2\nD. IS-IS\nE. EIGRP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, E. B. BGP E. EIGRP\n\nExplanation: RIP and RIPv2 are distance-vector routing protocols. OSPF and IS-IS are link state. EIGRP uses qualities from both distance vector and link state to create a hybrid routing protocol. BGP can be used as an EGP and IGP, so the objectives consider BGP a hybrid routing protocol",
+    "rubric": "Must select exactly the option letter(s) B, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-11",
+    "prompt": "In designing a network for a client, Ed has decided to use both internal and external DNS servers. Which of the following resources should Ed register with the external DNS server? (Choose all that apply.)\n\nA. Company database servers\nB. Internet web servers\nC. Incoming email servers\nD. Domain controllers\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. Internet web servers C. Incoming email servers\n\nExplanation: The external DNS server should contain records only for the resources that must be accessible from the Internet, such as web servers and public email servers. For security reasons, servers containing sensitive data, such as database servers and domain controllers, should be registered on the internal DNS server",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-12",
+    "prompt": "Which of the following are the recommended congestion management mechanisms for modern rich-media networks? (Choose two.)\n\nA. Class-based weighted fair queuing (CBWFQ)\nB. Priority queuing (PQ)\nC. Weighted RED (WRED)\nD. Low-latency queuing (LLQ)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. Class-based weighted fair queuing (CBWFQ) D. Low-latency queuing (LLQ)\n\nExplanation: CBWFQ and LLQ provide real-time, delay-sensitive traffic bandwidth and delay guarantees while not starving other types of traffic",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-13",
+    "prompt": "Barney is a host with IP address 10.1.1.1 in subnet 10.1.1.0/24. Which of the following are things that a standard IP ACL could be configured to do? (Choose two answers.)\n\nA. Match the exact source IP address.\nB. Match IP addresses 10.1.1.1 through 10.1.1.4 with one access-list command without matching other IP addresses.\nC. Match all IP addresses in Barney’s subnet with one access-list command without matching other IP addresses.\nD. Match only the packet’s destination IP address.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C. A. Match the exact source IP address. C. Match all IP addresses in Barney’s subnet with one access-list command without matching other IP addresses.\n\nExplanation: Standard ACLs check the source IP address. The address range 10.1.1.1–10.1.1.4 can be matched by an ACL, but it requires multiple **access-list** commands. Matching all hosts in Barney’s subnet can be accomplished with the **access-list 1 permit 10.1.1.0 0.0.0.255** command",
+    "rubric": "Must select exactly the option letter(s) A, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-14",
+    "prompt": "What are the two main factors that affect DSL (Digital Subscriber Line) transmission rates?\n\nA. Signal termination\nB. Distance to the nearest central office\nC. Line conditions\nD. Line reflection\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. Distance to the nearest central office C. Line conditions\n\nExplanation: There are two factors that affect DSL transmission rates. The first is the distance to the nearest central office, and the second is the condition and quality of the line. For DSL to achieve higher data rates, the site must be close to the central office and use good-quality lines for signal transmission. The other options are not factors relating to DSL transmission",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-15",
+    "prompt": "Which wireless networking (Wi-Fi) standards can use both the 2.4 GHz and 5 GHz frequencies? (Choose two.)\n\nA. 802.11g\nB. 802.11n\nC. 802.11ac (Wi-Fi 5)\nD. 802.11ax (Wi-Fi 6)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. 802.11n D. 802.11ax (Wi-Fi 6)\n\nExplanation: Only the 802.11n and 802.11ax standards can use both the 2.4 GHz and 5 GHz frequencies, which makes them backward compatible with all the other standards. 802.11a and 802.11ac standards use only the 5 GHz frequency. 802.11b, and 802.11g use only the 2.4 GHz frequency",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-16",
+    "prompt": "Which of the following are examples of out-of-band device management? (Choose all that apply.)\n\nA. Logging on remotely from a network workstation\nB. Plugging a laptop into a console port\nC. Establishing a point-to-point modem connection\nD. Connecting dedicated ports on each device to a separate switch\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C, D. B. Plugging a laptop into a console port C. Establishing a point-to-point modem connection D. Connecting dedicated ports on each device to a separate switch\n\nExplanation: Any method of connecting to a router, switch, or other managed device that does not use the production network is considered to be out-of-band management. This includes connecting a computer or terminal directly to the device, using a point-to-point modem connection, or consolidating dedicated ports on all of the devices by connecting them to an isolated switch. Logging on remotely using a workstation on the production network would be considered in-band management",
+    "rubric": "Must select exactly the option letter(s) B, C, D (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-17",
+    "prompt": "Which network prefixes match the prefix match pattern 10.168.0.0/13 ge 24? (Choose two.)\n\nA. 10.168.0.0/13\nB. 10.168.0.0/24\nC. 10.173.1.0/28\nD. 10.104.0.0/24\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. 10.168.0.0/24 C. 10.173.1.0/28\n\nExplanation: Please see Figure 12-6 for an explanation",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-18",
+    "prompt": "Which of the following connector types are associated with fiber-optic cables? (Choose all that apply.)\n\nA. RJ11\nB. ST\nC. F\nD. LC\nE. MT-RJ\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D, E. B. ST D. LC E. MT-RJ\n\nExplanation: Fiber-optic cable connectors all function on the same basic principles, but there are a variety of form factors from which to choose, including Straight Tip (ST), Local Connector (LC), and Mechanical Transfer–Registered Jack (MT-RJ). RJ-11 is a twisted pair cable connector, and F connectors are for coaxial cable",
+    "rubric": "Must select exactly the option letter(s) B, D, E (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-19",
+    "prompt": "Which of the following explains why splitting a large, switched Ethernet LAN into two LANs by adding a router can help to alleviate traffic congestion and improve performance? (Choose all that apply.)\n\nA. Adding a router reduces the amount of broadcast traffic on each of the two LANs.\nB. Adding a router reduces the amount of unicast traffic on each of the two LANs.\nC. Adding a router diverts traffic to an alternate path through the network.\nD. Adding a router prevents computers on one LAN from communicating with computers on another LAN.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. Adding a router reduces the amount of broadcast traffic on each of the two LANs. B. Adding a router reduces the amount of unicast traffic on each of the two LANs.\n\nExplanation: Adding a router splits the Ethernet LAN into two LANs, creating two separate broadcast domains. Each computer, therefore, has a smaller number of broadcast messages to process. Because the network is split by the router, the amount of unicast traffic on each subnet is reduced",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-20",
+    "prompt": "Cisco NX-OS streaming telemetry allows you to push data off the device to a server endpoint as or using ____________. (Choose two answers.)\n\nA. JavaScript Object Notation (JSON)\nB. Google Protocol Buffers (GPB)\nC. XML\nD. TCL\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. JavaScript Object Notation (JSON) B. Google Protocol Buffers (GPB)\n\nExplanation: Cisco NX-OS streaming telemetry allows you to push data off the device to a defined endpoint as JavaScript Object Notation (JSON) or using Google Protocol Buffers (GPB) at a much higher frequency and more efficiently",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-21",
+    "prompt": "After a client has been profiled, what policy features may be used? (Choose all that apply.)\n\nA. VLAN ID assignment\nB. Time of day restrictions\nC. QoS profile\nD. ACLs\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B, C, D. A. VLAN ID assignment B. Time of day restrictions C. QoS profile D. ACLs\n\nExplanation: The controller can enforce policy based on all of these",
+    "rubric": "Must select exactly the option letter(s) A, B, C, D (choose 4). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-22",
+    "prompt": "Which of the following statements are CORRECT regarding the SPAN destination (SD) port? (Choose two answers.)\n\nA. It allows data traffic only in the egress (Tx) direction.\nB. Multiple sessions can’t share the same destination ports.\nC. If the SD port is shut down, all shared sessions stop generating SPAN traffic.\nD. The SD port always has a port VSAN 1 configured automatically.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C. A. It allows data traffic only in the egress (Tx) direction. C. If the SD port is shut down, all shared sessions stop generating SPAN traffic.\n\nExplanation: Each SPAN session represents an association of one destination with a set of sources along with various other parameters that you specify to monitor the network traffic. One destination can be used by one or more SPAN sessions. The SD port does not have a port VSAN",
+    "rubric": "Must select exactly the option letter(s) A, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-23",
+    "prompt": "You are working on your company's screened subnet (also known as a perimeter network), which has five Linux web servers, a Cisco router, a CSU/DSU providing a leased line connection, and a Windows-based firewall on it. While trying to troubleshoot a network communications failure, you type the following command on one of the systems: `traceroute` `[adatum.com](http://adatum.com)`. Which of the following systems might you be working on? (Choose all that apply.)\n\nA. The Cisco router\nB. One of the Linux web servers\nC. The CSU/DSU console\nD. The Windows-based firewall\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. The Cisco router B. One of the Linux web servers\n\nExplanation: Both Linux and the Cisco IOS operating systems include the traceroute utility. Windows has its own version of the utility, but it is called `tracert` . The CSU/DSU cannot run a `traceroute` command",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-24",
+    "prompt": "Which of the following wireless networking standards are capable of using only the 5 GHz frequency? (Choose all that apply.)\n\nA. IEEE 802.11a\nB. IEEE 802.11b\nC. IEEE 802.11g\nD. IEEE 802.11n\nE. IEEE 802.11ac\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, E. A. IEEE 802.11a E. IEEE 802.11ac\n\nExplanation: The IEEE 802.11a and IEEE 802.11ac standards can use the 5 GHz band only. IEEE 802.11b and IEEE 802.11g can use the 2.4 GHz band only. IEEE 802.11n can use either the 2.4 or 5 GHz band",
+    "rubric": "Must select exactly the option letter(s) A, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-25",
+    "prompt": "A multilayer switch typically functions at which layers of the OSI reference model? (Choose two.)\n\nA. Data link\nB. Network\nC. Transport\nD. Application\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. Data link B. Network\n\nExplanation: All switches operate at the data link layer of the OSI model, but multilayer switches usually also function as routers, which are network layer devices. They are not usually transport or application layer devices",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-26",
+    "prompt": "Routers using link states and Dijkstra's algorithm to calculate the lowest cost route to a specific destination can conceivably be running which of the following interior gateway routing protocols? (Choose all that apply.)\n\nA. OSPF\nB. RIP\nC. EIGRP\nD. IS-IS\nE. BGP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. OSPF D. IS-IS\n\nExplanation: Link states and Dijkstra's algorithm are used by link state routing protocols, such as Open Shortest Path First (OSPF) and Intermediate System – Intermediate System (IS – IS). Routing Information Protocol (RIP) and Enhanced Interior Gateway Routing Protocol (EIGRP) are distance vector protocols, which do not use link states. Border Gateway Protocol (BGP) is a distance vector protocol and an exterior (not interior) gateway protocol",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-27",
+    "prompt": "Which of the following are required on the client’s wireless adapter before a CCX link test can be performed on a controller? (Select all that apply.)\n\nA. CCXv1\nB. CCXv2\nC. CCXv4\nD. CCXv5\nE. Support for any CCX version\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D. C. CCXv4 D. CCXv5\n\nExplanation: The client must support CCXv4 or CCXv5 before it can accept the CCX link test frames and return information about its own radio to the controller",
+    "rubric": "Must select exactly the option letter(s) C, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-28",
+    "prompt": "What four components are required for a computer to establish a remote Transmission Control Protocol/Internet Protocol (TCP/IP) connection?\n\nA. Common protocols\nB. Remote Access Service (RAS)\nC. A physical layer connection\nD. TCP/IP configuration\nE. Point-to-Point Tunneling Protocol (PPTP)\nF. Host and remote software\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C, D, F. A. Common protocols C. A physical layer connection D. TCP/IP configuration F. Host and remote software\n\nExplanation: A computer requires four components to establish a remote connection. First, a physical-layer Wide Area Network (WAN) connection is needed. Second, the two systems must share common protocols from the data link layer and above. Third, if TCP/IP is being used to establish a remote session, then TCP/IP parameters must be configured on the systems. Fourth, host and remote software are needed. The remote client must have software that enables it to establish a remote session, and the server must have software that enables it to receive and grant remote sessions. Microsoft RAS supports both client and server remote access software; however, this is not a required component since other types of software can be used. PPTP is a tunneling protocol and is not a required component for establishing a remote session",
+    "rubric": "Must select exactly the option letter(s) A, C, D, F (choose 4). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-29",
+    "prompt": "Alice has been instructed to install 100 Windows workstations, and she is working on automating the process by configuring the workstations to use PXE boots. Each workstation therefore must obtain an IP address from a DHCP server and download a boot image file from a TFTP server. Which of the following well-known ports must Alice open on the firewall separating the workstations from the servers? (Choose all that apply.)\n\nA. 65\nB. 66\nC. 67\nD. 68\nE. 69\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D, E. C. 67 D. 68 E. 69\n\nExplanation: Dynamic Host Configuration Protocol (DHCP) servers use port numbers 67 and 68. The Trivial File Transfer Protocol (TFTP) uses port number 69. Neither protocol uses port 65 or 66",
+    "rubric": "Must select exactly the option letter(s) C, D, E (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-30",
+    "prompt": "Ralph is installing a wireless LAN that includes three Access Points (APs) to provide coverage for a large building. Which of the following must Ralph do to ensure that users are able to roam without interruption from one AP to another using their portable devices? (Choose all that apply.)\n\nA. Configure each AP with the same IP address.\nB. Configure each AP with the same security passphrase.\nC. Configure each AP to use the same security protocol.\nD. Configure each AP with the same SSID.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C, D. B. Configure each AP with the same security passphrase. C. Configure each AP to use the same security protocol. D. Configure each AP with the same SSID.\n\nExplanation: Roaming from one AP to another without interruption requires that the APs all use the same SSID, the same security protocol, and the same passphrase. The APs will not function properly if they have the same IP address",
+    "rubric": "Must select exactly the option letter(s) B, C, D (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-31",
+    "prompt": "Which of the following types of Wide Area Network (WAN) connections commonly use Point-to-Point Protocol over Ethernet (PPPoE)? (Choose all that apply.)\n\nA. Leased lines\nB. SONET\nC. Cable broadband\nD. Digital Subscriber Line (DSL)\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D. C. Cable broadband D. Digital Subscriber Line (DSL)\n\nExplanation: Cable broadband and DSL subscribers typically connect to ISP networks that run Ethernet, but Ethernet has no built-in authentication or encryption mechanisms. PPP has the ability to use external authentication and encryption protocols, so by encapsulating PPP within Ethernet frames, users are able to log on to the ISP network securely. Leased lines, such as T-1s, and Synchronous Optical Network (SONET) connections do not use Ethernet connections, so they have no need for PPPoE",
+    "rubric": "Must select exactly the option letter(s) C, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-32",
+    "prompt": "What two terms are used to identify an Internet provider that may connect to the Internet using T1 or T3 lines, or fiber optic, for example, and uses point-to-point millimeter-wave or microwave links between its towers for its backbone or to extend its service area, and point-to-multipoint wireless to provide Internet access to its customers?\n\nA. WISP\nB. ISP\nC. Demarcation point\nD. Long-range fixed wireless\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. WISP D. Long-range fixed wireless\n\nExplanation: For decades now, wireless Internet service providers (WISPs) have been established by groups of individuals or small companies to provide Internet access to areas where it is not profitable for large commercial Internet providers to run, such as very rural areas. They are also called long-range fixed wireless providers. The first one was established in 1992 in the Midwest of the United States. Now there are thousands of them all over the world. In some areas of the world, where there is little or no wired infrastructure, WISPs are the only way that people can get Internet connectivity. A WISP connects to the Internet using either leased lines or microwaves, generally uses point-to-point microwaves between its towers, and uses point-to-multipoint connections between the final tower and users. An ISP is an Internet service provider, and a demarcation point is the place in a customer’s premises where the responsibility for the network changes from the ISP to the customer",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-33",
+    "prompt": "Ralph is having trouble providing satisfactory wireless network performance to a row of glass-walled conference rooms at the far end of the building. The doors to the conference rooms are also made of glass and are always closed when meetings are in progress. Which of the following types of radio signal interference are likely to be the main issues that Ralph is trying to overcome? (Choose all that apply.)\n\nA. Reflection\nB. Refraction\nC. Diffraction\nD. Attenuation\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. Refraction D. Attenuation\n\nExplanation: Attenuation is the tendency of signals to weaken as they travel through a network medium. In the case of a wireless network, the medium is the air, and the farther away a wireless device is from the Access Point (AP), the weaker the signal will be. Refraction is when signals bend as they pass through certain types of barriers, such as the glass walls of conference rooms. The bending changes the direction of the signals, possibly causing them to weaken in the process. Reflection is when signals bounce off of certain surfaces, such as metal. Diffraction is when signals have to pass around barriers to reach a particular destination. All of these phenomena can weaken the radio signals used in wireless networking, but attenuation and refraction are likely to be the primary problems for Ralph in this case",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-34",
+    "prompt": "Which of the following command-line utilities can run on Windows, Unix, or Linux systems? (Choose all that apply.)\n\nA. `ping`\nB. `traceroute`\nC. `ifconfig`\nD. `iptables`\nE. `nslookup`\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, E. A. `ping` E. `nslookup`\n\nExplanation: The `ping` and `nslookup` utilities can both run on Windows, Unix, or Linux systems. The `traceroute` command runs only on Unix or Linux, although there is a Windows version called `tracert` . The `ifconfig` and `iptables` commands only exist on Unix and Linux systems",
+    "rubric": "Must select exactly the option letter(s) A, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-35",
+    "prompt": "Which of the following fields cannot be compared based on an extended IP ACL? (Choose two answers.)\n\nA. Protocol\nB. Source IP address\nC. Destination IP address\nD. TOS byte\nE. URL\nF. Filename for FTP transfers\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: E, F. E. URL F. Filename for FTP transfers\n\nExplanation: Extended ACLs can look at the Layer 3 (IP) and Layer 4 (TCP, UDP) headers and a few others, but not any application layer information. Named extended ACLs can look for the same fields as numbered extended ACLs",
+    "rubric": "Must select exactly the option letter(s) E, F (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-36",
+    "prompt": "Which of the following are methods that can be used to solve routing issues caused by multipoint redistribution? (Choose all that apply.)\n\nA. Modify the seed metrics of the redistributed routes.\nB. Modify the administrative distances of redistributed routes.\nC. Tag routes as they are redistributed and then deny them from being redistributed back into the originating routing source.\nD. Modify the metric used to reach the boundary routers.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B, C. A. Modify the seed metrics of the redistributed routes. B. Modify the administrative distances of redistributed routes. C. Tag routes as they are redistributed and then deny them from being redistributed back into the originating routing source.\n\nExplanation: You can solve multi-point redistribution issues by modify the seed metrics of the redistributed routes, modifying the administrative distances of redistributed routes, and taging routes as they are redistributed and then deny them from being redistributed back into the originating routing source",
+    "rubric": "Must select exactly the option letter(s) A, B, C (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-37",
+    "prompt": "What are two enhancements that OSPFv3 supports over OSPFv2?\n\nA. It requires the use of ARP.\nB. It can support multiple IPv6 subnets on a single link.\nC. It supports up to two instances of OSPFv3 over a common link.\nD. It routes over links rather than over networks.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. It can support multiple IPv6 subnets on a single link. D. It routes over links rather than over networks.\n\nExplanation: The OSPF IPv6 interface to a link can have more than one IPv6 address. In fact, a single link can belong to multiple subnets, and two interfaces attached to the same link but belonging to different IPv6 subnets can still communicate. OSPFv3 changes the OSPFv2 language of “subnet” to “link” and allows the exchange of packets between two neighbors on the same link but belonging to different IPv6 subnets",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-38",
+    "prompt": "Which two of the following file transfer methods can be used to move a centralized controller code image file onto a controller?\n\nA. TFTP\nB. RCP\nC. SSH\nD. FTP\nE. XMODEM\nF. HTTP\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. TFTP D. FTP\n\nExplanation: TFTP and FTP are the only two methods supported",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-39",
+    "prompt": "Which of the following messages are server error final responses? (Choose two.)\n\nA. 404 Not Found\nB. 503 Service Unavailable\nC. 488 Unacceptable Media\nD. 301 Moved Temporarily\nE. 500 Internal Server Error\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, E. B. 503 Service Unavailable E. 500 Internal Server Error\n\nExplanation: 5xx-level messages are server error final responses",
+    "rubric": "Must select exactly the option letter(s) B, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-40",
+    "prompt": "A laptop cannot access the wireless network. Which of the following statements best describe the most likely causes of this? (Select the two best answers.)\n\nA. The function key for wireless was pressed by accident.\nB. The user installed a new web browser.\nC. The wireless network was forgotten in Windows.\nD. The computer is obtaining an IP address automatically.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C. A. The function key for wireless was pressed by accident. C. The wireless network was forgotten in Windows.\n\nExplanation: **Explanation:** Most laptops have a special function key (for example, F12) that allows you to enable or disable the Wi-Fi connection with a single key press. Also, a wireless network can be “forgotten” in the operating system. If this happens, the laptop has to be reconnected to the wireless network.\n\n **Incorrect answers:** After you are connected to a network, you can typically use whatever web browser you want, as long as the browser is compatible with the operating system that is in use. Client computers (such as laptops) normally obtain their IP addresses automatically from a DHCP server, so this is not a likely problem",
+    "rubric": "Must select exactly the option letter(s) A, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-41",
+    "prompt": "Which of the following are true about IP address 172.16.99.45’s IP network? (Choose two answers.)\n\nA. The network ID is 172.0.0.0.\nB. The network is a Class B network.\nC. The default mask for the network is 255.255.255.0.\nD. The number of host bits in the unsubnetted network is 16.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. The network is a Class B network. D. The number of host bits in the unsubnetted network is 16.\n\nExplanation: The first octet (172) is in the range of values for Class B addresses (128–191). As a result, the network ID can be formed by copying the first two octets (172.16) and writing 0s for the last two octets (172.16.0.0). The default mask for all Class B networks is 255.255.0.0, and the number of host bits in all unsubnetted Class B networks is 16",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-42",
+    "prompt": "Which network prefixes match the prefix match pattern 10.168.0.0/13 ge 24? (Choose two.)\n\nA. 10.168.0.0/13\nB. 10.168.0.0/24\nC. 10.173.1.0/28\nD. 10.104.0.0/24\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. 10.168.0.0/24 C. 10.173.1.0/28\n\nExplanation: Please see Figure 15-3 for an explanation",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-43",
+    "prompt": "Which of the following cabling topologies have never been used by standard Ethernet networks? (Choose all that apply.)\n\nA. Bus\nB. Ring\nC. Star\nD. Mesh\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. Ring D. Mesh\n\nExplanation: Ethernet has never used a ring or mesh topology. The first Ethernet networks used a physical layer implementation commonly known as Thick Ethernet or 10Base5. The network used coaxial cable in a bus topology. Later Ethernet standards use twisted-pair or fiber-optic cables in a star topology",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-44",
+    "prompt": "Originally, Storage Area Networks (SANs) were dedicated solely to storage-based traffic. A Local Area Network (LAN) was also required for other types of traffic. Today, however, it is possible for SAN and LAN traffic to coexist on a single network medium. Which of the following SAN protocols are capable of sharing a network medium with standard LAN traffic? (Choose all that apply.)\n\nA. InfiniBand\nB. Fibre Channel\nC. iSCSI\nD. FCoE\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: C, D. C. iSCSI D. FCoE\n\nExplanation: The iSCSI protocol runs on a standard IP network, and the Fibre Channel over Ethernet (FCoE) variant runs on a standard Ethernet network. Both of these protocols can share a network with LAN traffic, although the use of a Quality of Service (QoS) mechanism is usually recommended. The original Fibre Channel implementation and InfiniBand both require a dedicated network medium that does not support LAN traffic",
+    "rubric": "Must select exactly the option letter(s) C, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-45",
+    "prompt": "A Cisco Catalyst switch connects with its Gigabit0/1 port to an end user’s PC. The end user, thinking the user is helping, manually sets the PC’s OS to use a speed of 1000 Mbps and to use full duplex, and disables the use of autonegotiation. The switch’s G0/1 port has default settings for speed and duplex. What speed and duplex settings will the switch decide to use? (Choose two answers.)\n\nA. Full duplex\nB. Half duplex\nC. 10 Mbps\nD. 1000 Mbps\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. Full duplex D. 1000 Mbps\n\nExplanation: The IEEE autonegotiation rules dictate that if a device attempts autonegotiation but the other side does not participate, use the slowest speed it supports. However, Cisco switches override that logic, instead sampling the electrical signal to detect the speed used by the connected device, so the switch will operate at 1000 Mbps. The switch uses the IEEE default setting for duplex based on the speed, and the IEEE default for duplex when using 1000 Mbps is to use full duplex. So in this case, the switch will match both the speed and the duplex setting made on the PC",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-46",
+    "prompt": "You're setting up a network for a customer. The network uses a DHCP server, but the customer needs an IP address for their print server that does not change. What are two possible solutions? (Choose two.)\n\nA. Let the DHCP server assign a number because once assigned, it will not change.\nB. Manually configure the print server to have a static IP address.\nC. Configure a reserved IP address on the DHCP server for the print server.\nD. Static and dynamic IP addresses can't exist on the same network. You'll have to manually configure everything.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, C. B. Manually configure the print server to have a static IP address. C. Configure a reserved IP address on the DHCP server for the print server.\n\nExplanation: Certain devices on a network, such as printers and servers, should have an IP address that doesn't change (static) so that the other nodes on the network can always find the device. Option A is incorrect because if the DHCP lease on the IP address expires, the print server would be assigned a different IP address the next time it logs in. A static IP could be configured on the printer server, or the IP address could be configured as reserved on the DHCP server for that print server. Either choice would work. Static and dynamic IP addresses almost always exist on the same network, because each is needed to have a network that runs smoothly",
+    "rubric": "Must select exactly the option letter(s) B, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-47",
+    "prompt": "Which of the following are Layer 2 VPN options from service providers? (Choose two.)\n\nA. VPWS\nB. GPRS\nC. MPLS Layer 3 VPN\nD. VPLS\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, D. A. VPWS D. VPLS\n\nExplanation: Both VPWS and VPLS are Layer 2 VPN technologies that service providers offer",
+    "rubric": "Must select exactly the option letter(s) A, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-48",
+    "prompt": "There seems to be a great deal of interference on your wireless network. You determine that it's due to the network in the office next door. What should you do to keep your network safe and reliable? (Choose three.)\n\nA. Change the channel your router uses.\nB. Turn your Wi-Fi signal power to maximum power to drown out theirs.\nC. Turn your signal power down to decrease interference.\nD. Try moving the router or using a different band.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C, D. A. Change the channel your router uses. C. Turn your signal power down to decrease interference. D. Try moving the router or using a different band.\n\nExplanation: While the interference is usually more of an annoyance than a problem, having your wireless network easily accessed by others is a security issue. If you change the channel so that your Wi-Fi and theirs are on different channels, there will be less interference. Turn your signal power down to keep your Wi-Fi signal inside your office. If the offending network is already interfering with your Wi-Fi signal, turning up the power on your router's Wi-Fi signal might make it worse because there would be more crossover between your network and theirs. You could also try moving the router to an area with less interference. Finally, try using a different band to avoid interference. If you're using the 5 GHz band, try using the 2.4 GHz band instead if devices support it. Some environments employ a process called channel hopping (changing channels frequently) to avoid packet sniffing and signal jamming on their wireless networks",
+    "rubric": "Must select exactly the option letter(s) A, C, D (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-49",
+    "prompt": "What are two environmental variables that are commonly monitored? (Choose two.)\n\nA. Temperature\nB. Airflow\nC. Humidity\nD. Utilization\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, C. A. Temperature C. Humidity\n\nExplanation: Data centers monitor the temperature and humidity to ensure they are in safe operating ranges to protect the equipment and to make sure they are within their heat and humidity specifications",
+    "rubric": "Must select exactly the option letter(s) A, C (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-50",
+    "prompt": "You need to configure dynamic IP addressing on your network to cut down on management time. How will you do this? (Choose two.)\n\nA. Enable DHCP settings on the router.\nB. Configure each NIC to obtain an IP address automatically.\nC. Configure each NIC to a specific IP address.\nD. Configure each NIC to obtain DNS server addresses automatically.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. Enable DHCP settings on the router. B. Configure each NIC to obtain an IP address automatically.\n\nExplanation: A NIC can be configured either with a specific (static) IP address, or to obtain an IP address from an available Dynamic Host Configuration Protocol (DHCP) server. Many routers have the capability to provide DHCP services. When a device with a properly configured NIC attempts to join a network, a request for an address will be sent to the DHCP server, and the DHCP server will lease an address to that device, if one is available",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-51",
+    "prompt": "You're verifying settings on your router and notice that it only has WPA2, not WPA3. Your devices have all been working with WPA2 and you have some older and some newer devices. What should your next steps be? (Choose two.)\n\nA. Update the router's firmware.\nB. Choose WPA2/WPA3 Transitional.\nC. Choose WPA3 Personal.\nD. Chose WPA2 Personal (AES).\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B. A. Update the router's firmware. B. Choose WPA2/WPA3 Transitional.\n\nExplanation: Many routers that don't have a setting for WPA3 can get it by updating the router's firmware. If some of your devices are older they may not work with WPA3. WPA2/WPA3 Transitional (also known as WPA2/WPA3 mixed mode) is a mode that allows older devices to still work with WPA2, but they should be replaced or updated to WPA3 as soon as practicable. If you choose WPA3 Personal, some devices might not work. If you choose WPA2 Personal, your network is not as secure as it could be",
+    "rubric": "Must select exactly the option letter(s) A, B (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-52",
+    "prompt": "Which statements are true regarding the Cisco Nexus setup utility? (Choose two answers.)\n\nA. After bootup, the setup utility will start if there is a config file saved in NVRAM.\nB. After bootup, the setup utility will start if there is no config file saved in NVRAM.\nC. The setup utility is a dialog with steps that help you configure the final configuration on Nexus switch.\nD. The setup utility is a dialog with steps that help you with switch initial configuration only.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, D. B. After bootup, the setup utility will start if there is no config file saved in NVRAM. D. The setup utility is a dialog with steps that help you with switch initial configuration only.\n\nExplanation: When a boot is successful, you can use the setup utility to build an initial configuration file using the System Configuration dialog. The setup starts automatically when a device has no configuration file in NVRAM. The dialog guides you through the initial configuration",
+    "rubric": "Must select exactly the option letter(s) B, D (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-53",
+    "prompt": "Which of the following installation steps are more likely required on a Cisco router, but not typically required on a Cisco switch? (Choose two answers.)\n\nA. Connect Ethernet cables\nB. Connect serial cables\nC. Connect to the console port\nD. Connect the power cable\nE. Turn the on/off switch to “on”\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: B, E. B. Connect serial cables E. Turn the on/off switch to “on”\n\nExplanation: Cisco routers have an on/off switch, but Cisco switches generally do not",
+    "rubric": "Must select exactly the option letter(s) B, E (choose 2). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  },
+  {
+    "id": "Wired Network-54",
+    "prompt": "What are some of the characteristics of IPv6 addresses? (Choose three.)\n\nA. They are 128 bits long.\nB. Colons separate 16-bit hexadecimal fields.\nC. Hexadecimal characters are case sensitive.\nD. Successive fields of zero can be represented as ::.\n\nAnswer with the option letter(s) only.",
+    "reference": "Correct answer: A, B, D. A. They are 128 bits long. B. Colons separate 16-bit hexadecimal fields. D. Successive fields of zero can be represented as ::.\n\nExplanation: An IPv6 address is 128 bits long, with colons separating entries (x:x:x:x:x:x:x:x, where x is a 16-bit hexadecimal field). Successive fields of zero can be represented as :: but only once per address, and the hexadecimal characters are not case sensitive",
+    "rubric": "Must select exactly the option letter(s) A, B, D (choose 3). Pass only if the chosen letter(s) match exactly; partial selections fail."
+  }
+]

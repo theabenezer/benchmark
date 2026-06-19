@@ -1,0 +1,29 @@
+{
+  "name": "benchmark-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ModelBench — a Carbon-designed, provider-agnostic LLM benchmarking tool (snapshot Mode B + custom frameworks, LLM-as-judge).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@carbon/charts": "^1.27.0",
+    "@carbon/charts-react": "^1.27.0",
+    "@carbon/icons-react": "^11.50.0",
+    "@carbon/react": "^1.71.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "sass": "^1.77.8",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}

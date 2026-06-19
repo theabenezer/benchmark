@@ -1,0 +1,13 @@
+{
+  "id": "obs-qa-v1",
+  "name": "Observability QA (custom mapping)",
+  "description": "Example custom framework: remaps snapshot fields (question/expected/notes) and uses an SRE-specific judge prompt.",
+  "passThreshold": 70,
+  "fields": {
+    "id": "id",
+    "prompt": "question",
+    "reference": "expected",
+    "rubric": "notes"
+  },
+  "judgeSystemPrompt": "You are a senior SRE grading answers to observability questions (PromQL, SLOs, alerting, tracing, logs). Reward technical correctness and penalize hand-waving or invented syntax. Respond with STRICT JSON ONLY: {\"score\": <integer 0-100>, \"pass\": <true|false>, \"rationale\": \"<one or two sentences>\"}"
+}
