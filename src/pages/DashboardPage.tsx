@@ -10,6 +10,7 @@ import {
   TableCell,
   TableContainer,
   InlineNotification,
+  Tag,
 } from '@carbon/react'
 import { Save, DocumentExport, Download } from '@carbon/icons-react'
 import { useBench } from '../state/store'
@@ -33,6 +34,7 @@ export default function DashboardPage() {
   const summaries = useMemo(() => summarizeResults(allResults), [allResults])
   const passRate = useMemo(() => overallPassRate(allResults), [allResults])
   const hasBreakdown = useMemo(() => allResults.some(r => r.breakdown != null), [allResults])
+  const hasAgentResults = useMemo(() => allResults.some(r => r.mode === 'agent'), [allResults])
 
   if (allResults.length === 0) {
     return (
@@ -173,32 +175,70 @@ export default function DashboardPage() {
                   <TableHeader>Rem</TableHeader>
                 </>
               )}
+              {hasAgentResults && (
+                <>
+                  <TableHeader>Steps</TableHeader>
+                  <TableHeader>Tools</TableHeader>
+                </>
+              )}
               <TableHeader>Latency</TableHeader>
               <TableHeader>Rationale</TableHeader>
             </TableRow>
           </TableHead>
           <TableBody>
-            {allResults.map((r) => (
-              <TableRow key={r.key}>
-                <TableCell>{r.caseId}</TableCell>
-                <TableCell>{r.modelLabel}</TableCell>
-                <TableCell>
-                  <span className="status-cell">
-                    <StatusIndicator r={r} />
-                  </span>
-                </TableCell>
-                <TableCell>{r.score != null ? r.score : '—'}</TableCell>
-                {hasBreakdown && (
-                  <>
-                    <TableCell>{r.breakdown?.localization != null ? r.breakdown.localization : '—'}</TableCell>
-                    <TableCell>{r.breakdown?.propagation != null ? r.breakdown.propagation : '—'}</TableCell>
-                    <TableCell>{r.breakdown?.remediation != null ? r.breakdown.remediation : '—'}</TableCell>
-                  </>
-                )}
-                <TableCell>{r.latencyMs != null ? `${r.latencyMs} ms` : '—'}</TableCell>
-                <TableCell>{r.error ? r.error : truncate(r.rationale ?? '', 120)}</TableCell>
-              </TableRow>
-            ))}
+            {allResults.map((r) => {
+              const toolNames = r.trajectory?.steps
+                .map(s => s.toolName)
+                .filter((name): name is string => !!name)
+              const distinctTools = toolNames ? Array.from(new Set(toolNames)) : []
+              
+              return (
+                <TableRow key={r.key}>
+                  <TableCell>{r.caseId}</TableCell>
+                  <TableCell>{r.modelLabel}</TableCell>
+                  <TableCell>
+                    <span className="status-cell">
+                      <StatusIndicator r={r} />
+                    </span>
+                  </TableCell>
+                  <TableCell>{r.score != null ? r.score : '—'}</TableCell>
+                  {hasBreakdown && (
+                    <>
+                      <TableCell>{r.breakdown?.localization != null ? r.breakdown.localization : '—'}</TableCell>
+                      <TableCell>{r.breakdown?.propagation != null ? r.breakdown.propagation : '—'}</TableCell>
+                      <TableCell>{r.breakdown?.remediation != null ? r.breakdown.remediation : '—'}</TableCell>
+                    </>
+                  )}
+                  {hasAgentResults && (
+                    <>
+                      <TableCell style={{ textAlign: 'right' }}>
+                        {r.agentMetrics?.stepsUsed ?? '—'}
+                      </TableCell>
+                      <TableCell>
+                        {distinctTools.length > 0 ? (
+                          <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
+                            {distinctTools.slice(0, 3).map((tool, i) => (
+                              <Tag key={i} type="outline" size="sm">
+                                {tool}
+                              </Tag>
+                            ))}
+                            {distinctTools.length > 3 && (
+                              <Tag type="outline" size="sm">
+                                +{distinctTools.length - 3}
+                              </Tag>
+                            )}
+                          </div>
+                        ) : (
+                          '—'
+                        )}
+                      </TableCell>
+                    </>
+                  )}
+                  <TableCell>{r.latencyMs != null ? `${r.latencyMs} ms` : '—'}</TableCell>
+                  <TableCell>{r.error ? r.error : truncate(r.rationale ?? '', 120)}</TableCell>
+                </TableRow>
+              )
+            })}
           </TableBody>
         </Table>
       </TableContainer>
