@@ -24,6 +24,7 @@ import PassRateMeter from '../components/PassRateMeter'
 import StatusIndicator from '../components/StatusIndicator'
 import BreakdownChart from '../components/BreakdownChart'
 import TrajectoryModal from '../components/TrajectoryModal'
+import RationaleModal from '../components/RationaleModal'
 
 function truncate(s: string, n: number) {
   return s.length > n ? `${s.slice(0, n)}…` : s
@@ -33,6 +34,7 @@ export default function DashboardPage() {
   const { results, runStatus, setPage, saveCurrentRun, loadSampleResults, framework } = useBench()
   const [saved, setSaved] = useState(false)
   const [openResult, setOpenResult] = useState<CaseResult | null>(null)
+  const [rationaleResult, setRationaleResult] = useState<CaseResult | null>(null)
 
   const allResults = useMemo(() => Object.values(results), [results])
   const summaries = useMemo(() => summarizeResults(allResults), [allResults])
@@ -240,7 +242,22 @@ export default function DashboardPage() {
                     </>
                   )}
                   <TableCell>{r.latencyMs != null ? `${r.latencyMs} ms` : '—'}</TableCell>
-                  <TableCell>{r.error ? r.error : truncate(r.rationale ?? '', 120)}</TableCell>
+                  <TableCell>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <span style={{ flex: 1 }}>{r.error ? r.error : truncate(r.rationale ?? '', 120)}</span>
+                      {r.rationale && r.rationale.length > 120 && (
+                        <IconButton
+                          kind="ghost"
+                          size="sm"
+                          align="left"
+                          label="View full rationale"
+                          onClick={() => setRationaleResult(r)}
+                        >
+                          <View />
+                        </IconButton>
+                      )}
+                    </div>
+                  </TableCell>
                   <TableCell>
                     <IconButton
                       kind="ghost"
@@ -265,6 +282,7 @@ export default function DashboardPage() {
       </TableContainer>
 
       <TrajectoryModal result={openResult} onClose={() => setOpenResult(null)} />
+      <RationaleModal result={rationaleResult} onClose={() => setRationaleResult(null)} />
     </section>
   )
 }
