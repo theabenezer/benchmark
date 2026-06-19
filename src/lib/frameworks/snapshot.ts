@@ -1,5 +1,7 @@
 import type { ChatMessage, TestCase } from '../../types'
 import type { BenchmarkFramework, FrameworkManifest } from './types'
+import { scoreOpsEval } from '../scoring/opseval'
+import type { ScoreBreakdown } from '../scoring/deterministic'
 
 const DEFAULT_JUDGE_SYSTEM = `You are a strict, fair evaluation judge (LLM-as-judge) for an AI model benchmark.
 You will be given: the original PROMPT, the REFERENCE answer (the expected/gold result from the
@@ -52,6 +54,20 @@ function coerceCases(raw: unknown, map: FieldMap): TestCase[] {
   })
 }
 
+/**
+ * Detect if a test case looks like OpsEval format:
+ * - Reference contains "Correct answer:"
+ * - Prompt has lettered options (A-F)
+ */
+function isOpsEvalFormat(testCase: TestCase): boolean {
+  if (!testCase.reference) return false
+  
+  const hasCorrectAnswer = /Correct answer:/i.test(testCase.reference)
+  const hasOptions = /\b[A-F]\.\s/i.test(testCase.prompt)
+  
+  return hasCorrectAnswer && hasOptions
+}
+
 /** Build a framework from a manifest (used for both the built-in snapshot mode
  *  and any uploaded custom framework). */
 export function makeFramework(manifest: FrameworkManifest): BenchmarkFramework {
@@ -88,6 +104,34 @@ ${modelOutput}
 Return STRICT JSON only.`,
       },
     ],
+    scoreDeterministic: (testCase, modelOutput): ScoreBreakdown => {
+      // Check if this is OpsEval format
+      if (!isOpsEvalFormat(testCase)) {
+        // For non-OpsEval snapshots, throw to signal unavailability
+        // The runner will catch this and fall back to LLM judge
+        throw new Error('Deterministic scoring only available for OpsEval-format questions')
+      }
+      
+      const opsScore = scoreOpsEval(testCase.reference ?? '', modelOutput)
+      
+      // Convert to ScoreBreakdown format (no breakdown for OpsEval)
+      return {
+        total: opsScore.total,
+        localization: 0,
+        propagation: 0,
+        remediation: 0,
+        pass: opsScore.pass,
+        details: {
+          matchedEntities: opsScore.details.matched,
+          missedEntities: opsScore.details.missed,
+          extraEntities: opsScore.details.extra,
+          rootCauseCorrect: opsScore.pass,
+          matchedEdges: 0,
+          referenceEdges: 0,
+          parseError: opsScore.details.parseError
+        }
+      }
+    }
   }
 }
 

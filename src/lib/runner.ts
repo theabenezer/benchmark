@@ -55,16 +55,37 @@ async function runOne(
     if (scoringMode === 'deterministic') {
       // Deterministic scoring only
       if (framework.scoreDeterministic) {
-        const breakdown = framework.scoreDeterministic(tc, text)
-        r.score = breakdown.total
-        r.pass = breakdown.pass
-        r.scorer = 'deterministic'
-        r.breakdown = {
-          localization: breakdown.localization,
-          propagation: breakdown.propagation,
-          remediation: breakdown.remediation,
+        try {
+          const breakdown = framework.scoreDeterministic(tc, text)
+          r.score = breakdown.total
+          r.pass = breakdown.pass
+          r.scorer = 'deterministic'
+          r.breakdown = {
+            localization: breakdown.localization,
+            propagation: breakdown.propagation,
+            remediation: breakdown.remediation,
+          }
+          // Build rationale based on what data is available
+          if (breakdown.details.matchedEntities.length > 0 || breakdown.details.missedEntities.length > 0) {
+            // ITBench-style breakdown
+            r.rationale = `Deterministic: ${breakdown.details.rootCauseCorrect ? 'root cause correct' : 'root cause incorrect'}, ${breakdown.details.matchedEntities.length}/${breakdown.details.matchedEntities.length + breakdown.details.missedEntities.length} entities matched, ${breakdown.details.matchedEdges}/${breakdown.details.referenceEdges} edges matched`
+          } else {
+            // OpsEval-style (uses matchedEntities for matched letters)
+            r.rationale = `Deterministic: chose ${breakdown.details.extraEntities.concat(breakdown.details.matchedEntities).join(',') || 'nothing'} — correct ${breakdown.details.matchedEntities.concat(breakdown.details.missedEntities).join(',')}`
+            if (breakdown.pass) {
+              r.rationale += ' ✓'
+            } else if (breakdown.details.matchedEntities.length > 0) {
+              r.rationale += ` (partial: ${breakdown.details.matchedEntities.length}/${breakdown.details.matchedEntities.length + breakdown.details.missedEntities.length})`
+            }
+          }
+        } catch (e: any) {
+          // Deterministic scoring not available for this test case, fall back to LLM
+          const verdict = await judgeCase(judge, framework, tc, text, signal)
+          r.score = verdict.score
+          r.pass = verdict.pass
+          r.rationale = verdict.rationale + ' (deterministic scorer not available for this format, used LLM judge)'
+          r.scorer = 'llm'
         }
-        r.rationale = `Deterministic: ${breakdown.details.rootCauseCorrect ? 'root cause correct' : 'root cause incorrect'}, ${breakdown.details.matchedEntities.length}/${breakdown.details.matchedEntities.length + breakdown.details.missedEntities.length} entities matched, ${breakdown.details.matchedEdges}/${breakdown.details.referenceEdges} edges matched`
       } else {
         // Framework doesn't support deterministic scoring, fall back to LLM
         const verdict = await judgeCase(judge, framework, tc, text, signal)
@@ -76,21 +97,38 @@ async function runOne(
     } else if (scoringMode === 'both') {
       // Both deterministic and LLM judge
       if (framework.scoreDeterministic) {
-        const breakdown = framework.scoreDeterministic(tc, text)
-        r.score = breakdown.total
-        r.pass = breakdown.pass
-        r.scorer = 'deterministic'
-        r.breakdown = {
-          localization: breakdown.localization,
-          propagation: breakdown.propagation,
-          remediation: breakdown.remediation,
+        try {
+          const breakdown = framework.scoreDeterministic(tc, text)
+          r.score = breakdown.total
+          r.pass = breakdown.pass
+          r.scorer = 'deterministic'
+          r.breakdown = {
+            localization: breakdown.localization,
+            propagation: breakdown.propagation,
+            remediation: breakdown.remediation,
+          }
+          // Build rationale based on what data is available
+          if (breakdown.details.matchedEntities.length > 0 || breakdown.details.missedEntities.length > 0) {
+            r.rationale = `Deterministic: ${breakdown.details.rootCauseCorrect ? 'root cause correct' : 'root cause incorrect'}, ${breakdown.details.matchedEntities.length}/${breakdown.details.matchedEntities.length + breakdown.details.missedEntities.length} entities matched, ${breakdown.details.matchedEdges}/${breakdown.details.referenceEdges} edges matched`
+          } else {
+            r.rationale = `Deterministic: chose ${breakdown.details.extraEntities.concat(breakdown.details.matchedEntities).join(',') || 'nothing'} — correct ${breakdown.details.matchedEntities.concat(breakdown.details.missedEntities).join(',')}`
+            if (breakdown.pass) {
+              r.rationale += ' ✓'
+            }
+          }
+          
+          // Also get LLM judge score
+          const verdict = await judgeCase(judge, framework, tc, text, signal)
+          r.judgeScore = verdict.score
+          r.rationale += ` | LLM judge: ${verdict.score}/100 - ${verdict.rationale}`
+        } catch (e: any) {
+          // Deterministic scoring not available, just use LLM
+          const verdict = await judgeCase(judge, framework, tc, text, signal)
+          r.score = verdict.score
+          r.pass = verdict.pass
+          r.rationale = verdict.rationale
+          r.scorer = 'llm'
         }
-        r.rationale = `Deterministic: ${breakdown.details.rootCauseCorrect ? 'root cause correct' : 'root cause incorrect'}, ${breakdown.details.matchedEntities.length}/${breakdown.details.matchedEntities.length + breakdown.details.missedEntities.length} entities matched, ${breakdown.details.matchedEdges}/${breakdown.details.referenceEdges} edges matched`
-        
-        // Also get LLM judge score
-        const verdict = await judgeCase(judge, framework, tc, text, signal)
-        r.judgeScore = verdict.score
-        r.rationale += ` | LLM judge: ${verdict.score}/100 - ${verdict.rationale}`
       } else {
         // Framework doesn't support deterministic, just use LLM
         const verdict = await judgeCase(judge, framework, tc, text, signal)
